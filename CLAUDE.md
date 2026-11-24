@@ -13,7 +13,7 @@ Antes de cada tarea, consulta las secciones relevantes de `docs/CONTEXTO_DESARRO
 
 ## Estado actual
 - Fases 0 a 7 terminadas: todas las pantallas (Figma 01 a 06) usan la API real; `src/mocks/` ya no existe.
-- Backend: autenticación, administración, incidencias, reportes y modelo K-Means (con Kaggle), con 111 pruebas; frontend con 19 pruebas (Vitest, `npm test`).
+- Backend: autenticación, administración, incidencias, reportes y modelo K-Means (con Kaggle), con 115 pruebas; frontend con 21 pruebas (Vitest, `npm test`).
 - Fase 9 (revisión del 12/11/2026): modo técnico del administrador (RN-24, D-45) y "Solución aplicada" al cerrar (D-44).
 - Fase 10 (16/11/2026): límite de intentos de login (RN-25), aviso de sesión vencida (D-47), respaldos con `scripts/` (D-48); se quitó `features/dev` (D-49); RNF03 medido con `scripts/medir_rendimiento.py` (D-50); tablet (D-51); bitácora `hst_audit_logs` (D-52, DBML v4.1); Vitest (D-53). Sin integración continua: el proyecto se ejecuta solo en local (D-54). Falta aplicar la ficha de usabilidad (`docs/evidencias/`).
 - Fase 11 (16/11/2026, decisiones del autor): Celery + Redis con recálculo cada 15 min (D-55, reemplaza D-06); "Anular equipo" (RN-26, D-56); análisis de k (D-57).
@@ -21,6 +21,7 @@ Antes de cada tarea, consulta las secciones relevantes de `docs/CONTEXTO_DESARRO
 - Los datos de demostración (Bloque H de ejemplo: 10 laboratorios, 432 equipos, 325 incidencias) se cargan con `python manage.py seed_demo` (D-42).
 - Docker Compose completo: `docker compose --profile app up -d` (D-41).
 - Fase 8 terminada: guía en español (`docs/GUIA_DEL_PROYECTO.md`) y guion (`docs/GUION_DEMOSTRACION.md`).
+- Fase 12 (23/11/2026, pedidos de la MSc): incidencias abiertas plegables (D-60), el que abre cierra (RN-27, D-58), calendario del cierre limitado (D-61) y una sesión por pestaña con la cabecera `X-Session-Key` (D-59).
 - Pendiente: lo de la sección 18 de `docs/CONTEXTO_DESARROLLO.md`. Cómo arrancar todo: `README.md`.
 
 ## Stack

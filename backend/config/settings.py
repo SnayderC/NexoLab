@@ -44,7 +44,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
+    # D-59: sesión de Django con la llave en la cabecera X-Session-Key (una sesión por pestaña).
+    'apps.users.middleware.TabSessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -89,8 +90,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Sesión de Django con cookie httpOnly y protección CSRF (decisión D-25).
-# El frontend llega por el proxy de Vite, así que las cookies son del mismo origen.
+# Sesión de Django con protección CSRF (decisión D-25). Desde D-59 la llave de la sesión no viaja en una cookie sino
+# en la cabecera X-Session-Key (apps/users/middleware.py), para que cada pestaña tenga su propia sesión.
+# SESSION_COOKIE_AGE sigue fijando la duración de la sesión en el servidor.
+# El frontend llega por el proxy de Vite, así que la cookie CSRF es del mismo origen.
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_AGE = 60 * 60 * 8  # una jornada de 8 horas

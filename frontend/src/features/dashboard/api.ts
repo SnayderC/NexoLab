@@ -28,6 +28,8 @@ export type OpenIncidentItem = {
   component_name: string
   priority: Priority
   opened_at: string
+  // RN-27: quien la registró es quien la cierra.
+  reported_by_id: number
 }
 
 export type DashboardSummary = {

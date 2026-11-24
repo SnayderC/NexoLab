@@ -103,7 +103,7 @@ Abre **Reportes** y cambia el periodo a mayo–octubre.
 ## 9. Cierre (30 segundos)
 
 > "NexoLab reemplaza el registro informal por un sistema con reglas, guarda el historial completo y usa
-> inteligencia artificial para decir qué equipos atender primero. El sistema tiene 130 pruebas automáticas y cada
+> inteligencia artificial para decir qué equipos atender primero. El sistema tiene 136 pruebas automáticas y cada
 > decisión está documentada."
 
 ---
@@ -146,11 +146,22 @@ mostrar con `docker compose logs -f worker`.
 Se probó k = 2 a 8 con el método del codo y la silueta. El codo cae en 4, pero la calidad de k = 3 es casi igual y con
 4 aparece un grupo de solo 6 equipos. Tres grupos dan grupos estables y tres niveles de acción claros.
 
+**¿Un técnico puede cerrar la incidencia de otro?**
+No. Por trazabilidad, quien la registra la cierra (RN-27): a los demás solo les aparece "Ver" y la API responde 403.
+Si el técnico no puede hacerlo, el administrador la cierra en modo técnico.
+
+**¿Puedo tener al administrador y al técnico abiertos a la vez?**
+Sí, en dos pestañas del mismo navegador: cada pestaña tiene su propia sesión (D-59). Al cerrar la pestaña hay que
+volver a iniciar sesión.
+
+**¿Por qué no deja elegir cualquier fecha al cerrar?**
+El calendario solo permite desde la apertura de la incidencia hasta ahora; los demás días salen en gris (D-61).
+
 **¿Qué pasa si se registra algo por error?**
 El administrador lo anula. No se borra: queda como evidencia, pero no cuenta (RN-22).
 
 **¿Cómo saben que funciona?**
-Hay 130 pruebas automáticas (111 del backend y 19 del frontend), y cada
+Hay 136 pruebas automáticas (115 del backend y 21 del frontend), y cada
 ejecución del modelo guarda sus métricas y los datos que usó. El rendimiento se midió: con 10 usuarios a la vez, todas
 las consultas respondieron en menos de 1 segundo.
 

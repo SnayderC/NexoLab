@@ -149,11 +149,11 @@ Toda petición que no sea `GET` debe enviar la cabecera `X-CSRFToken` con el val
 .venv/bin/python manage.py test apps
 ```
 
-- `apps/users/tests.py` (28): login, límite de intentos (RN-25), CSRF, sesión, cierre de sesión, cambio de contraseña, permiso de administrador
+- `apps/users/tests.py` (30): login, límite de intentos (RN-25), CSRF, sesión, una sesión por pestaña (D-59), cierre de sesión, cambio de contraseña, permiso de administrador
   y administración de usuarios.
 - `apps/infrastructure/tests.py` (26): laboratorios (RN-10), equipos (RN-07, RN-11, RN-12, D-21), anular equipos (RN-26) y recálculo al registrar un equipo, con RN-06.
 - `apps/risk/tests.py` (27): variables, algoritmo, RN-23, carga inicial con Kaggle, reuso del modelo, recálculo, dashboard, tareas de Celery (D-55) y análisis de k (D-57).
-- `apps/incidents/tests.py` (26): registrar, listar, cerrar, retiro, numeración, recálculo al cerrar, anular, modo técnico (RN-24), catálogo de tipos y reportes.
+- `apps/incidents/tests.py` (28): registrar, listar, cerrar (solo quien la registró, RN-27), retiro, numeración, recálculo al cerrar, anular, modo técnico (RN-24), catálogo de tipos y reportes.
 - `apps/core/tests.py` (4): bitácora de cambios administrativos (D-52): qué se registra, que nunca guarde contraseñas, filtros y permisos.
 
-Total: 111 pruebas. En las pruebas, Celery corre en el mismo proceso (no hace falta Redis). Sin sesión, cualquier ruta protegida responde 401 (D-47).
+Total: 115 pruebas. El cliente de las pruebas (`apps/core/testing.py`) envía la llave de la sesión en `X-Session-Key`, como el frontend (D-59). En las pruebas, Celery corre en el mismo proceso (no hace falta Redis). Sin sesión, cualquier ruta protegida responde 401 (D-47).

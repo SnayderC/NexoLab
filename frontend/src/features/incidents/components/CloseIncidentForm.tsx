@@ -1,13 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { TriangleAlert } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import FormField from '../../../components/ui/FormField'
 import Input from '../../../components/ui/Input'
 import OptionGroup from '../../../components/ui/OptionGroup'
 import Textarea from '../../../components/ui/Textarea'
-import { fromDateTimeInputValue, toDateTimeInputValue } from '../../../lib/formatDate'
+import { formatDateTime, fromDateTimeInputValue, toDateTimeInputValue } from '../../../lib/formatDate'
 import { formatDuration } from '../../../lib/formatRelative'
 import { useCatalogs } from '../../catalog/useCatalog'
 import type { CloseIncidentInput, IncidentDetail } from '../api'
@@ -57,6 +57,10 @@ type CloseIncidentFormProps = {
 // Campos del Figma "3.8 Cerrar / Vacío" a "3.10 Cerrar / Errores de validación".
 function CloseIncidentForm({ incident, closedByName, onSubmit }: CloseIncidentFormProps) {
   const schema = useMemo(() => buildSchema(incident.opened_at), [incident.opened_at])
+  // Pedido de la MSc (D-61): el calendario solo deja elegir entre la apertura y el momento de cerrar; los demás
+  // días salen en gris. Se fija al abrir el formulario, que también es el valor inicial.
+  const [now] = useState(() => toDateTimeInputValue(new Date().toISOString()))
+  const minClosedAt = toDateTimeInputValue(incident.opened_at)
   const resolutionActions = (useCatalogs().data?.resolution_actions ?? []).filter((action) => action.is_active)
   const actionOptions = resolutionActions.map((action) => ({ value: String(action.id), label: action.name }))
   const {
@@ -70,7 +74,7 @@ function CloseIncidentForm({ incident, closedByName, onSubmit }: CloseIncidentFo
       diagnosis: '',
       resolution_action_id: '',
       notes: '',
-      closed_at: toDateTimeInputValue(new Date().toISOString()),
+      closed_at: now,
     },
   })
   const [diagnosis, notes, actionId, closedAt] = useWatch({
@@ -152,10 +156,17 @@ function CloseIncidentForm({ incident, closedByName, onSubmit }: CloseIncidentFo
         />
       </FormField>
 
-      <FormField id="close-closed-at" label="Fecha y hora de cierre" error={errors.closed_at?.message}>
+      <FormField
+        id="close-closed-at"
+        label="Fecha y hora de cierre"
+        error={errors.closed_at?.message}
+        hint={`Desde la apertura (${formatDateTime(incident.opened_at)}) hasta ahora`}
+      >
         <Input
           id="close-closed-at"
           type="datetime-local"
+          min={minClosedAt}
+          max={now}
           invalid={Boolean(errors.closed_at)}
           aria-describedby="close-closed-at-help"
           {...register('closed_at')}

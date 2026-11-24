@@ -232,8 +232,8 @@ modificó). Además, Django crea unas tablas propias para funcionar (sesiones y 
 
 | Qué | Comando | Resultado esperado |
 |---|---|---|
-| Pruebas del backend | `python manage.py test apps` | 111 pruebas, todas OK |
-| Pruebas del frontend | `npm test` | 19 pruebas, todas OK |
+| Pruebas del backend | `python manage.py test apps` | 115 pruebas, todas OK |
+| Pruebas del frontend | `npm test` | 21 pruebas, todas OK |
 | Revisión del código del frontend | `npm run lint` | Sin errores |
 | Versión final del frontend | `npm run build` | Termina sin errores |
 

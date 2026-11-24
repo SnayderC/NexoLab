@@ -7,7 +7,7 @@ from django.test import override_settings
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.test import APITestCase
+from apps.core.testing import APITestCase
 
 from apps.core.models import AuditLog
 from apps.incidents.models import Component, Incident, IncidentStatus, ResolutionAction

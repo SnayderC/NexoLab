@@ -20,9 +20,10 @@ describe('apiClient', () => {
     fetchMock.mockReset()
     vi.unstubAllGlobals()
     setSessionExpiredHandler(null)
+    sessionStorage.clear()
   })
 
-  it('envía la cookie de sesión y, al modificar datos, el token CSRF en la cabecera', async () => {
+  it('al modificar datos envía el token CSRF en la cabecera', async () => {
     fetchMock.mockResolvedValue(respond(200, { ok: true }))
     await apiRequest('/incidents', { method: 'POST', body: { description: 'No enciende' } })
 
@@ -31,6 +32,19 @@ describe('apiClient', () => {
     expect(options.credentials).toBe('same-origin')
     expect(options.headers['X-CSRFToken']).toBe('token-de-prueba')
     expect(JSON.parse(options.body)).toEqual({ description: 'No enciende' })
+  })
+
+  it('D-59: guarda la llave de sesión de esta pestaña, la envía y la olvida al terminar la sesión', async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json', 'X-Session-Key': 'llave-1' } }),
+    )
+    await apiRequest('/auth/login', { method: 'POST', body: {} })
+    expect(sessionStorage.getItem('nexolab.sessionKey')).toBe('llave-1')
+
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204, headers: { 'X-Session-Key': '' } }))
+    await apiRequest('/auth/logout', { method: 'POST' })
+    expect(fetchMock.mock.calls[1][1].headers['X-Session-Key']).toBe('llave-1')
+    expect(sessionStorage.getItem('nexolab.sessionKey')).toBeNull()
   })
 
   it('convierte un error del backend en ApiError con su mensaje', async () => {

@@ -33,7 +33,7 @@ function IncidentListPage() {
   const navigate = useNavigate()
   const location = useLocation()
   // RN-24: registrar y cerrar solo el técnico o el administrador en modo técnico.
-  const { canOperateIncidents } = useCurrentUser()
+  const { canOperateIncidents, canCloseIncident } = useCurrentUser()
   const [searchParams, setSearchParams] = useSearchParams()
   const [filters, setFilters] = useState(initialFilters)
   const { data, isPending, isError, refetch } = useIncidentList(filters)
@@ -100,6 +100,7 @@ function IncidentListPage() {
           now={data.now}
           highlightedNumber={highlightedNumber}
           onCloseIncident={canOperateIncidents ? (number) => openModal(CLOSE_PARAM, number) : undefined}
+          canCloseIncident={canCloseIncident}
           onViewIncident={(number) => openModal(VIEW_PARAM, number)}
           emptyState={
             <EmptyState

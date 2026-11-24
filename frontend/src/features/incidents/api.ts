@@ -34,6 +34,8 @@ export type IncidentListItem = {
   status: IncidentStatusCode
   opened_at: string
   resolution_time_minutes: number | null
+  // RN-27: quien la registró es quien la cierra.
+  reported_by_id: number
   reported_by_name: string
   closed_by_name: string | null
   resolution_action_name: string | null

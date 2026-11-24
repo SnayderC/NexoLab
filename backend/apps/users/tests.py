@@ -4,7 +4,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.test import APIClient, APITestCase
+from apps.core.testing import APITestCase, TabSessionClient as APIClient
 
 from apps.incidents.models import Component, Incident, IncidentStatus
 from apps.infrastructure.models import Device, DeviceStatus, DeviceType, Laboratory
@@ -139,6 +139,28 @@ class SessionTests(AuthTestCase):
         self.login('carlos.mendoza@gmail.com')
         self.assertEqual(self.client.post(reverse('auth-logout')).status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(self.client.get(reverse('auth-me')).status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_d59_dos_pestanas_con_usuarios_distintos(self):
+        # Cada cliente es una pestaña: comparten las cookies del navegador, pero cada una tiene su propia llave.
+        admin_tab, technician_tab = APIClient(), APIClient()
+        login = admin_tab.post(reverse('auth-login'), {'email': 'andrea.villacis@gmail.com', 'password': PASSWORD},
+                               format='json')
+        self.assertTrue(login['X-Session-Key'])
+        self.assertNotIn('sessionid', login.cookies)  # la llave ya no va en una cookie
+        technician_tab.post(reverse('auth-login'), {'email': 'carlos.mendoza@gmail.com', 'password': PASSWORD},
+                            format='json')
+        self.assertEqual(admin_tab.get(reverse('auth-me')).data['role']['code'], 'ADMIN')
+        self.assertEqual(technician_tab.get(reverse('auth-me')).data['role']['code'], 'TECHNICIAN')
+
+        # Cerrar sesión en una pestaña no cierra la otra; la pestaña cerrada recibe una llave vacía.
+        logout = technician_tab.post(reverse('auth-logout'))
+        self.assertEqual(logout['X-Session-Key'], '')
+        self.assertEqual(technician_tab.get(reverse('auth-me')).status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(admin_tab.get(reverse('auth-me')).status_code, status.HTTP_200_OK)
+
+    def test_d59_una_llave_inventada_no_da_acceso(self):
+        response = self.client.get(reverse('auth-me'), HTTP_X_SESSION_KEY='llave-inventada')
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
 class ChangePasswordTests(AuthTestCase):

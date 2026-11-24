@@ -19,7 +19,7 @@ import { useDashboardSummary, useRecalculateRisk } from '../useDashboard'
 function DashboardPage() {
   const navigate = useNavigate()
   // RN-24: el administrador recalcula en su modo normal y registra o cierra solo en modo técnico.
-  const { canAdminister, canOperateIncidents } = useCurrentUser()
+  const { canAdminister, canOperateIncidents, canCloseIncident } = useCurrentUser()
   const { showToast } = useToast()
   const [filters, setFilters] = useState<Filters>({ laboratory_id: null, device_type_id: null })
   const { data: summary, isPending, isError, refetch } = useDashboardSummary(filters)
@@ -126,7 +126,7 @@ function DashboardPage() {
               <OpenIncidentsTable
                 incidents={summary.open_incidents}
                 now={summary.generated_at}
-                canClose={canOperateIncidents}
+                canClose={(incident) => canCloseIncident(incident.reported_by_id)}
               />
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 {summary.risk_groups.map((group) => (

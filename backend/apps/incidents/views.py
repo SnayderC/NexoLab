@@ -16,6 +16,8 @@ from .services import IncidentClosedError, close_incident, create_incident, void
 PAGE_SIZE = 10
 # RN-21
 ALREADY_CLOSED = 'La incidencia ya está cerrada y no se puede modificar'
+# RN-27
+NOT_REPORTER = 'Solo el técnico que registró la incidencia puede cerrarla'
 
 
 def _full_name(user):
@@ -40,6 +42,7 @@ def list_item(incident):
         'status': incident.incident_status.code,
         'opened_at': incident.opened_at,
         'resolution_time_minutes': incident.resolution_time_minutes,
+        'reported_by_id': incident.reported_by_id,
         'reported_by_name': _full_name(incident.reported_by),
         'closed_by_name': _full_name(incident.closed_by),
         'resolution_action_name': incident.resolution_action.name if incident.resolution_action else None,
@@ -120,7 +123,7 @@ class IncidentDetailView(APIView):
 
 
 class IncidentCloseView(APIView):
-    """POST incidents/{número}/close (técnico o administrador en modo técnico, RN-24): RN-17 a RN-21 y
+    """POST incidents/{número}/close (técnico o administrador en modo técnico, RN-24): RN-17 a RN-21, RN-27 y
     recálculo INCIDENT_CLOSED."""
 
     permission_classes = [CanOperateIncidents]
@@ -129,6 +132,10 @@ class IncidentCloseView(APIView):
         incident = _get(number)
         if incident.incident_status.is_final:
             return Response({'detail': ALREADY_CLOSED, 'code': 'incident_closed'}, status=status.HTTP_409_CONFLICT)
+        # RN-27 (D-58): por trazabilidad, el técnico cierra solo lo que él registró. El administrador en modo técnico
+        # puede cerrar cualquiera, para los casos en que quien la abrió no puede hacerlo.
+        if not request.user.is_admin and incident.reported_by_id != request.user.id:
+            return Response({'detail': NOT_REPORTER, 'code': 'not_reporter'}, status=status.HTTP_403_FORBIDDEN)
         serializer = IncidentCloseSerializer(data=request.data, context={'incident': incident})
         serializer.is_valid(raise_exception=True)
         try:

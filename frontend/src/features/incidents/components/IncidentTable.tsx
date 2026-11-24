@@ -16,6 +16,8 @@ type IncidentTableProps = {
   highlightedNumber: string | null
   // Sin esta función (administrador en su modo normal, RN-24) las abiertas solo se pueden ver.
   onCloseIncident?: (incidentNumber: string) => void
+  // RN-27: "Cerrar" solo en las incidencias que el usuario puede cerrar.
+  canCloseIncident: (reportedById: number) => boolean
   onViewIncident: (incidentNumber: string) => void
   emptyState: ReactNode
   footer: ReactNode
@@ -27,6 +29,7 @@ function IncidentTable({
   now,
   highlightedNumber,
   onCloseIncident,
+  canCloseIncident,
   onViewIncident,
   emptyState,
   footer,
@@ -97,7 +100,7 @@ function IncidentTable({
       header: 'Acción',
       className: 'w-19',
       render: (incident) =>
-        incident.status === 'OPEN' && onCloseIncident ? (
+        incident.status === 'OPEN' && onCloseIncident && canCloseIncident(incident.reported_by_id) ? (
           <Button size="sm" onClick={() => onCloseIncident(incident.incident_number)}>
             Cerrar
           </Button>

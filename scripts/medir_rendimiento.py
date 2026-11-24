@@ -46,18 +46,21 @@ OPERATIONS = [
 
 
 class Session:
-    """Un usuario con su propia cookie de sesión, como un navegador."""
+    """Un usuario con su propia sesión, como una pestaña del navegador (D-59: la llave va en X-Session-Key)."""
 
     def __init__(self, base_url):
         self.base_url = base_url
         self.cookies = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cookies))
+        self.session_key = ''
 
     def _csrf(self):
         return next((c.value for c in self.cookies if c.name == 'csrftoken'), '')
 
     def request(self, path, body=None):
         headers = {'Accept': 'application/json'}
+        if self.session_key:
+            headers['X-Session-Key'] = self.session_key
         data = None
         if body is not None:
             headers.update({'Content-Type': 'application/json', 'X-CSRFToken': self._csrf()})
@@ -68,8 +71,12 @@ class Session:
             with self.opener.open(req, timeout=30) as response:
                 response.read()
                 status = response.status
+                key = response.headers.get('X-Session-Key')
         except urllib.error.HTTPError as error:
             status = error.code
+            key = error.headers.get('X-Session-Key')
+        if key is not None:
+            self.session_key = key
         return status, time.perf_counter() - start
 
     def login(self, email, password):

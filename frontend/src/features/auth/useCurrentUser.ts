@@ -9,6 +9,7 @@ export function useCurrentUser() {
 
   const isAdmin = user.role.code === 'ADMIN'
   const isTechnicianMode = isAdmin && user.technician_mode
+  const canOperateIncidents = !isAdmin || isTechnicianMode
 
   return {
     user,
@@ -19,6 +20,8 @@ export function useCurrentUser() {
     // Funciones de administración: laboratorios, equipos, catálogo, usuarios, anular y recalcular.
     canAdminister: isAdmin && !isTechnicianMode,
     // Registrar y cerrar incidencias: el técnico o el administrador en modo técnico.
-    canOperateIncidents: !isAdmin || isTechnicianMode,
+    canOperateIncidents,
+    // RN-27 (D-58): el técnico cierra solo lo que él registró; el administrador en modo técnico, cualquiera.
+    canCloseIncident: (reportedById: number) => canOperateIncidents && (isAdmin || reportedById === user.id),
   }
 }

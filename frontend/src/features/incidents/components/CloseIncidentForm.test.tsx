@@ -31,6 +31,7 @@ const incident: IncidentDetail = {
   opened_at: '2026-11-01T08:00:00-05:00',
   description: 'El monitor no enciende.',
   resolution_time_minutes: null,
+  reported_by_id: 2,
   reported_by_name: 'Carlos Mendoza',
   closed_by_name: null,
   resolution_action_name: null,
@@ -60,6 +61,14 @@ describe('Cerrar incidencia', () => {
     expect(screen.getByText('Selecciona el resultado de la atención')).toBeInTheDocument()
     expect(screen.queryByText(/diagn[oó]stico/i)).not.toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('D-61: la fecha de cierre solo va de la apertura hasta ahora', () => {
+    renderForm()
+    const closedAt = screen.getByLabelText('Fecha y hora de cierre')
+    expect(closedAt).toHaveAttribute('min', '2026-11-01T08:00')
+    expect(closedAt).toHaveAttribute('max', (closedAt as HTMLInputElement).value)
+    expect(screen.getByText('Desde la apertura (01/11/2026 08:00) hasta ahora')).toBeInTheDocument()
   })
 
   it('RN-19: avisa que "Requiere reemplazo" retira el equipo', async () => {

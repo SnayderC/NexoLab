@@ -16,6 +16,12 @@ type TableProps<T> = {
   caption: string
   // Título visible sobre la tabla, como "Incidencias abiertas" en el dashboard.
   title?: string
+  // Control a la derecha del título, por ejemplo "Minimizar".
+  titleAction?: ReactNode
+  // Plegada: solo se ve el título (necesita `title`).
+  collapsed?: boolean
+  // id del contenido plegable, para aria-controls del botón que lo pliega.
+  contentId?: string
   // default: cabecera de 56 px y 11 px (tablas de administración).
   // compact: cabecera de 40 px y 12 px (tabla del dashboard).
   variant?: 'default' | 'compact'
@@ -48,6 +54,9 @@ function Table<T>({
   getRowKey,
   caption,
   title,
+  titleAction,
+  collapsed = false,
+  contentId,
   variant = 'default',
   emptyState,
   footer,
@@ -57,10 +66,12 @@ function Table<T>({
   return (
     <div className="overflow-clip rounded-lg border border-border-subtle bg-surface">
       {title && (
-        <div className="flex h-14 items-center px-5">
+        <div className="flex h-14 items-center justify-between gap-3 px-5">
           <h2 className="text-base font-semibold">{title}</h2>
+          {titleAction}
         </div>
       )}
+      <div id={contentId} hidden={Boolean(title) && collapsed}>
       <div className="max-desktop:overflow-x-auto">
       <table className={`w-full border-collapse text-left ${tabletMinWidthClass}`}>
         <caption className="sr-only">{title ?? caption}</caption>
@@ -98,6 +109,7 @@ function Table<T>({
       </table>
       </div>
       {footer && <div className="border-t border-border-subtle">{footer}</div>}
+      </div>
     </div>
   )
 }

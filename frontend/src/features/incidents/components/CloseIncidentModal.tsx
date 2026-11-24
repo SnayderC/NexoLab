@@ -15,12 +15,15 @@ type CloseIncidentModalProps = {
 }
 
 function CloseIncidentModal({ incidentNumber, onClose }: CloseIncidentModalProps) {
-  const { user } = useCurrentUser()
+  const { user, canCloseIncident } = useCurrentUser()
   const { showToast } = useToast()
   const { data: incident } = useIncident(incidentNumber)
   const closeIncident = useCloseIncident()
   // Solo se cierran incidencias abiertas (RN-21: una cerrada ya no se modifica).
-  const canClose = incident?.status === 'OPEN'
+  const isOpen = incident?.status === 'OPEN'
+  // RN-27: y solo quien la registró (o el administrador en modo técnico).
+  const isOwn = incident ? canCloseIncident(incident.reported_by_id) : false
+  const canClose = isOpen && isOwn
 
   function handleSubmit(input: CloseIncidentInput) {
     if (!incidentNumber) return
@@ -84,7 +87,11 @@ function CloseIncidentModal({ incidentNumber, onClose }: CloseIncidentModalProps
               onSubmit={handleSubmit}
             />
           ) : (
-            <p className="text-text-muted">Esta incidencia ya está cerrada.</p>
+            <p className="text-text-muted">
+              {isOpen
+                ? `Solo ${incident.reported_by_name}, que registró esta incidencia, puede cerrarla.`
+                : 'Esta incidencia ya está cerrada.'}
+            </p>
           )}
         </>
       )}

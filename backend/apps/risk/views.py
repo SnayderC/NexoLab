@@ -112,6 +112,8 @@ class DashboardSummaryView(APIView):
                     'component_name': incident.component.name,
                     'priority': incident.priority,
                     'opened_at': incident.opened_at,
+                    # RN-27: el frontend muestra "Cerrar" solo a quien la registró.
+                    'reported_by_id': incident.reported_by_id,
                 }
                 for incident in filtered(open_incidents, 'device__')
                 .select_related('device', 'component')

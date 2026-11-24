@@ -6,7 +6,7 @@ from django.test import override_settings
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.test import APITestCase
+from apps.core.testing import APITestCase
 
 from apps.infrastructure.models import Device, DeviceStatus, DeviceType, Laboratory
 from apps.risk.models import KmeansRun, RiskLevel
@@ -147,6 +147,15 @@ class TechnicianModeTests(IncidentTestCase):
         self.assertFalse(response.data['technician_mode'])
         self.assertEqual(self.register().status_code, status.HTTP_403_FORBIDDEN)
 
+    def test_rn27_el_administrador_en_modo_tecnico_cierra_las_de_otro_tecnico(self):
+        self.client.force_login(self.technician)
+        number = self.register().data['incident_number']
+        self.client.force_login(self.admin)
+        self.set_mode(True)
+        response = self.close(number)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['closed_by_name'], 'Andrea V')
+
     def test_rn24_solo_el_administrador_cambia_de_modo(self):
         self.assertEqual(self.set_mode('si').status_code, status.HTTP_400_BAD_REQUEST)
         self.client.force_login(self.technician)
@@ -211,6 +220,21 @@ class CloseTests(IncidentTestCase):
         self.assertIn('closed_at', self.close(number, closed_at=before).data)
         future = (timezone.now() + timedelta(hours=1)).isoformat()
         self.assertIn('closed_at', self.close(number, closed_at=future).data)
+
+    def test_rn27_solo_quien_la_registro_la_cierra(self):
+        number = self.register().data['incident_number']
+        other = User.objects.create_user('maria@test.ec', 'x', first_name='María', last_name='Ríos',
+                                         role=self.technician.role)
+        self.client.force_authenticate(other)
+        response = self.close(number)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.data['code'], 'not_reporter')
+        self.assertEqual(Incident.objects.get(incident_number=number).incident_status.code, 'OPEN')
+        # La lista y el dashboard dicen quién la registró, para mostrar "Cerrar" solo a esa persona.
+        item = self.client.get(reverse('incident-list')).data['items'][0]
+        self.assertEqual(item['reported_by_id'], self.technician.id)
+        self.client.force_authenticate(self.technician)
+        self.assertEqual(self.close(number).status_code, status.HTTP_200_OK)
 
     def test_rn21_una_cerrada_no_se_vuelve_a_cerrar(self):
         number = self.register().data['incident_number']

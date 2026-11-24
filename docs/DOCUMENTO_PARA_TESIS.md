@@ -6,6 +6,10 @@
 > **Fecha de corte:** 16/11/2026. Incluye los cambios de la revisión (modo técnico y "Solución aplicada"), las mejoras de calidad y las decisiones finales del autor: Celery y Redis implementados, "Anular equipo", análisis de k y textos de reemplazo para todo lo demás. Repositorio: `github.com/SnayderC/NexoLab`.
 > **Regla:** si la tesis y el sistema dicen cosas distintas, el tribunal lo va a notar. Cada diferencia ya está
 > resuelta: o se cambió el sistema (la tesis queda como está) o hay un texto de reemplazo listo para pegar (sección 1.2).
+> **Revisión del documento final (23/11/2026):** lo que aún falta corregir en "Grupo F - Documento de Caso Práctico
+> Final.docx" está en [REVISION_DEL_DOCUMENTO_FINAL.md](REVISION_DEL_DOCUMENTO_FINAL.md). Su sección 8 trae los
+> cuatro cambios pedidos por la MSc el 23/11/2026 (RN-27, D-58 a D-61), con los textos listos para la tesis y las
+> cifras nuevas: **115 pruebas del backend y 21 del frontend (136 en total)**.
 
 ---
 
@@ -54,7 +58,7 @@ Revisado contra el PDF "Grupo F - CAPITULO 3". Las decisiones las tomó el autor
 | 14 | **Administrador y técnico** | RF06 y RF08: actor "técnico y administrador" | El administrador registra y cierra solo en **modo técnico** (pedido de la revisión, RN-24) | Ajustar RF01, RF06 y RF08 (1.2.h) y agregar RF14 (1.3) |
 | 15 | **Funciones agregadas** | No están | Reportes, bitácora, anular incidencias y equipos, modo técnico, respaldos | Agregar RF14 a RF17 (1.3) |
 | 16 | **Base de datos** | — | DBML v4.1: **15 tablas y 20 relaciones** (se agregó la bitácora) | Usarlo para el diagrama ER (sección 5.3) |
-| 17 | **Pruebas** | 3.6: pruebas funcionales | 111 pruebas automáticas del backend y 19 del frontend | Agregar el párrafo 1.2.i a 3.6 |
+| 17 | **Pruebas** | 3.6: pruebas funcionales | 115 pruebas automáticas del backend y 21 del frontend | Agregar el párrafo 1.2.i a 3.6 |
 | 18 | **Tablero Kanban** | Tabla 34 con fechas | El repositorio no tiene tablero; la evidencia es el historial de Git | Llenar la Tabla 34 con las fechas de la sección 4 (1.2.j) |
 
 ### Pendiente de ustedes
@@ -180,8 +184,8 @@ cálculo se hizo en el momento.
 - **HU01:** agregar el mismo criterio. El requisito completo es el RF14 (sección 1.3).
 
 **i) Pruebas (#17), párrafo para agregar en 3.6**
-> Además de los casos de prueba, el sistema cuenta con 130 pruebas automáticas: 111 del backend (reglas de negocio,
-> permisos, modelo K-Means, tareas de Celery y bitácora, ejecutadas sobre PostgreSQL) y 19 del frontend (formularios,
+> Además de los casos de prueba, el sistema cuenta con 136 pruebas automáticas: 115 del backend (reglas de negocio,
+> permisos, modelo K-Means, tareas de Celery y bitácora, ejecutadas sobre PostgreSQL) y 21 del frontend (formularios,
 > menús por rol y manejo de la sesión, con Vitest). Se ejecutan antes de cada cambio, junto con la revisión de estilo
 > (lint) y la compilación, de modo que cada versión queda verificada.
 
@@ -210,7 +214,7 @@ tablero, mencionar que el seguimiento se hizo con el historial de commits de Git
 - **Registra incidencias** por laboratorio y equipo, calcula el tiempo de atención y retira el equipo cuando la acción de cierre es "Requiere reemplazo".
 - **Clasifica los equipos** en riesgo alto, medio y bajo con **K-Means (k = 3)** de scikit-learn, usando tres variables: número de incidencias, días desde la última falla e intervalo promedio entre fallas. El cálculo se ejecuta **en segundo plano con Celery y Redis**, cada 15 minutos y al cerrar incidencias.
 - **Al inicio aprende de un dataset público de Kaggle:** 2 519 incidencias, con una silueta de 0,52. Cuando el laboratorio llega a 30 equipos con historial propio, aprende de sus datos; con los de demostración, la silueta fue de 0,39.
-- **Se validó** con 130 pruebas automáticas (111 del backend y 19 del frontend) y datos de demostración: 10 laboratorios, 432 equipos y 325 incidencias simuladas.
+- **Se validó** con 136 pruebas automáticas (115 del backend y 21 del frontend) y datos de demostración: 10 laboratorios, 432 equipos y 325 incidencias simuladas.
 
 **Palabras clave sugeridas:** gestión de incidencias, K-Means, aprendizaje no supervisado, mantenimiento de equipos, aplicación web.
 **Keywords:** incident management, K-Means, unsupervised learning, equipment maintenance, web application.
@@ -243,7 +247,7 @@ Significado de los estados:
 | *Nuevo* | Modo técnico del administrador | Agregado (revisión del 12/11/2026) | Menú de usuario → "Activar modo técnico". El servidor rechaza con 403 que el administrador registre o cierre sin el modo (RN-24, D-45) |
 | RF13 | Perfil y contraseña | Cumple | `/perfil`: pide la contraseña actual y valida la nueva con las reglas de Django (RN-04). No permite cambiar el rol |
 | *Nuevo* | Anular incidencia | Agregado | Solo el administrador. La incidencia no se borra, pero deja de contar para el riesgo y los indicadores (RN-22) |
-| *Nuevo* | Reportes por periodo | Agregado (cubre RU08) | `/reportes`: registradas y cerradas, tiempo promedio, equipos retirados, fallas por laboratorio, componente y prioridad, atención por técnico y los 10 equipos con más fallas |
+| *Nuevo* | Reportes por periodo | Agregado (cubre RU08); contenido aprobado por el tutor el 17/11/2026 | `/reportes`: registradas y cerradas, tiempo promedio, equipos retirados, fallas por laboratorio, componente y prioridad, atención por técnico y los 10 equipos con más fallas |
 | *Nuevo* | Bitácora de cambios administrativos | Agregado (16/11/2026, D-52) | Administración › Bitácora (`/admin/bitacora`): quién creó, editó, activó, desactivó o retiró usuarios, laboratorios y equipos, quién cambió el catálogo, anuló incidencias o activó el modo técnico, y qué cambió exactamente. Filtros por elemento, usuario y fechas. Nunca guarda contraseñas |
 
 ### Requisitos no funcionales
@@ -581,7 +585,7 @@ Los nombres exactos de los campos están en `backend/apps/*/models.py` y en el D
 | Base de datos | `nexolab_db` | 5433 (equipo) → 5432 | PostgreSQL 17; los datos se guardan en un volumen |
 | Backend | `nexolab_backend` | 8000 | Aplica las migraciones al arrancar |
 | Frontend | `nexolab_frontend` | 5173 | Vite reenvía `/api` al backend (proxy), así todo funciona en un solo origen y sin CORS |
-| Redis | `nexolab_redis` | (interno) | Cola de tareas |
+| Redis | `nexolab_redis` | 6380 (equipo) → 6379 | Cola de tareas |
 | Worker | `nexolab_worker` | — | Ejecuta K-Means en segundo plano (`celery -A config worker`) |
 | Beat | `nexolab_beat` | — | Programa el recálculo cada 15 minutos (`celery -A config beat`) |
 
@@ -609,24 +613,24 @@ docker compose exec backend python manage.py test apps           # 111 pruebas
 
 ### 7.1 Pruebas automáticas
 
-**Resultado al 16/11/2026: 111 pruebas del backend, todas correctas** (`Ran 111 tests ... OK`, 19,4 s). Son pruebas de integración del backend con Django y PostgreSQL: cada una llama a la API o al servicio real y revisa la respuesta y la base de datos.
+**Resultado al 23/11/2026: 115 pruebas del backend, todas correctas** (`Ran 115 tests ... OK`, 20,1 s). Al 16/11/2026 eran 111; las 4 nuevas son de los cambios pedidos por la MSc (RN-27 y D-59). Son pruebas de integración del backend con Django y PostgreSQL: cada una llama a la API o al servicio real y revisa la respuesta y la base de datos.
 
 | Módulo | Pruebas | Qué cubren |
 |---|---|---|
-| `users` | 28 | Login, límite de intentos (RN-25), CSRF, sesión (401), RN-01 a RN-06, cambio de contraseña, gestión de usuarios |
+| `users` | 30 | Login, límite de intentos (RN-25), CSRF, sesión (401), una sesión por pestaña (D-59), RN-01 a RN-06, cambio de contraseña, gestión de usuarios |
 | `infrastructure` | 26 | Laboratorios (RN-10), equipos (RN-11, RN-12, D-21, D-43), anular equipos (RN-26), recálculo al registrar un equipo, historial y permisos |
-| `incidents` | 26 | Registro (RN-13 a RN-16), cierre (RN-17 a RN-21), anulación (RN-22), modo técnico (RN-24), catálogo (RN-07 a RN-09) y reportes |
+| `incidents` | 28 | Registro (RN-13 a RN-16), cierre (RN-17 a RN-21; solo quien la registró, RN-27), anulación (RN-22), modo técnico (RN-24), catálogo (RN-07 a RN-09) y reportes |
 | `risk` | 27 | Variables, entrenamiento, semilla fija, niveles, RN-23, Kaggle, fallos del modelo, dashboard, **tareas de Celery** (programada, encolado, Redis caído, errores) y análisis de k |
 | `core` | 4 | Bitácora (D-52): qué acciones se registran, solo los campos que cambiaron, que nunca guarde contraseñas, filtros y permisos |
 
-**Frontend: 19 pruebas, todas correctas** (`npm test`, Vitest, D-53). Simulan a una persona usando la pantalla:
+**Frontend: 21 pruebas, todas correctas** (`npm test`, Vitest, D-53). Simulan a una persona usando la pantalla:
 
 | Archivo | Pruebas | Qué cubren |
 |---|---|---|
-| `lib/apiClient.test.ts` | 5 | Envía el token CSRF; convierte errores del backend en mensajes; un 401 lleva al login (sesión vencida) pero un 403 no |
+| `lib/apiClient.test.ts` | 6 | Envía el token CSRF; guarda y envía la llave de la sesión de la pestaña (D-59); convierte errores del backend en mensajes; un 401 lleva al login (sesión vencida) pero un 403 no |
 | `components/layout/Sidebar.test.tsx` | 3 | Menú del técnico, del administrador y del administrador en modo técnico (RN-24) |
 | `features/auth/components/LoginForm.test.tsx` | 5 | Botón habilitado solo con datos; mensaje genérico (RN-01); bloqueo con sus minutos (RN-25); aviso de sesión vencida; envío de credenciales |
-| `features/incidents/components/CloseIncidentForm.test.tsx` | 3 | Pide "Solución aplicada" y "Resultado de la atención", sin "diagnóstico" (D-44); aviso de retiro (RN-19); datos enviados |
+| `features/incidents/components/CloseIncidentForm.test.tsx` | 4 | Pide "Solución aplicada" y "Resultado de la atención", sin "diagnóstico" (D-44); calendario limitado de la apertura a ahora (D-61); aviso de retiro (RN-19); datos enviados |
 | `features/audit/components/AuditChanges.test.tsx` | 3 | Cómo se muestran los cambios de la bitácora |
 
 **Cómo se ejecutan:** en la computadora del proyecto, con `docker compose exec backend python manage.py test apps`
@@ -868,7 +872,7 @@ navegador; para Word se pueden exportar a PNG). Informe completo: `docs/evidenci
 - **Arranque en frío.** Usar un dataset público resolvió el arranque sin historial; pasar a los datos propios a partir de un mínimo configurable permite usar el sistema en laboratorios de distintos tamaños.
 - **Trazabilidad del modelo.** Guardar cada ejecución con sus métricas permite auditar por qué un equipo cambió de nivel.
 - **Validación en el servidor.** Validar todo en el backend, no solo en la pantalla, protege las reglas aunque se use la API directamente.
-- **Calidad verificable.** 130 pruebas automáticas, la medición de rendimiento y la bitácora convierten los requisitos no funcionales en evidencia, no en promesas.
+- **Calidad verificable.** 136 pruebas automáticas, la medición de rendimiento y la bitácora convierten los requisitos no funcionales en evidencia, no en promesas.
 
 **Recomendaciones (trabajo futuro):**
 - Repetir el análisis de k (`python manage.py analizar_k`) cuando el historial crezca; con más datos, k = 4 podría separar mejor los grupos.
