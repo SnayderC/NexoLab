@@ -34,7 +34,6 @@ HAS_OPEN_INCIDENTS = 'No se puede desactivar: el laboratorio tiene incidencias a
 
 
 def laboratory_response(laboratory_id, response_status=status.HTTP_200_OK):
-    """Devuelve el laboratorio con los mismos campos que la lista."""
     laboratory = laboratories_with_counts().get(pk=laboratory_id)
     data = LaboratoryListSerializer(laboratory, context={'device_counts': device_counts_by_laboratory()}).data
     return Response(data, status=response_status)
@@ -48,8 +47,6 @@ def open_incidents_conflict(count):
 
 
 class LaboratoryListView(APIView):
-    """GET laboratories (con sesión) · POST laboratories (administrador)."""
-
     def get_permissions(self):
         return [IsAdmin()] if self.request.method == 'POST' else [IsAuthenticated()]
 
@@ -68,8 +65,6 @@ class LaboratoryListView(APIView):
 
 
 class LaboratoryDetailView(APIView):
-    """PATCH laboratories/{id} (administrador)."""
-
     permission_classes = [IsAdmin]
 
     def patch(self, request, pk):
@@ -93,8 +88,6 @@ class LaboratoryDetailView(APIView):
 
 
 class LaboratoryActivationView(APIView):
-    """POST laboratories/{id}/activate · POST laboratories/{id}/deactivate (administrador)."""
-
     permission_classes = [IsAdmin]
     is_active = True
 
@@ -114,7 +107,6 @@ class LaboratoryActivationView(APIView):
         return laboratory_response(pk)
 
 
-# ---------- Equipos (Figma 04 y 5.4 a 5.8) ----------
 
 DEVICE_PAGE_SIZE = 10
 HISTORY_PAGE_SIZE = 10
@@ -163,8 +155,7 @@ def device_types_with_counts():
 
 
 class DeviceTypeListView(APIView):
-    """GET device-types (con sesión): catálogo con equipos activos por tipo; los formularios usan solo
-    los seleccionados (RN-07) · POST device-types (administrador): agrega un tipo sin seleccionar (RN-09)."""
+    """POST agrega un tipo sin seleccionar (RN-09)."""
 
     def get_permissions(self):
         return [IsAdmin()] if self.request.method == 'POST' else [IsAuthenticated()]
@@ -184,8 +175,7 @@ class DeviceTypeListView(APIView):
 
 
 class DeviceTypeSelectionView(APIView):
-    """PUT device-types/selection (administrador): guarda los tipos seleccionados (RN-07) y recalcula
-    el riesgo con el disparador CATALOG_CHANGE (RN-08)."""
+    """RN-07 y RN-08."""
 
     permission_classes = [IsAdmin]
 
@@ -214,8 +204,6 @@ class DeviceTypeSelectionView(APIView):
 
 
 class DeviceListView(APIView):
-    """GET devices (con sesión, filtros y páginas de 10) · POST devices (administrador)."""
-
     def get_permissions(self):
         return [IsAdmin()] if self.request.method == 'POST' else [IsAuthenticated()]
 
@@ -245,7 +233,7 @@ class DeviceListView(APIView):
             rows = [(device, result) for device, result in rows if result and result.risk_level.code == risk_level]
 
         # Riesgo de mayor a menor; luego más incidencias y la falla más reciente primero.
-        # Los que no tienen riesgo (retirados) van al final, del retiro más reciente al más antiguo (Figma 5.5).
+        # Los que no tienen riesgo (retirados) van al final, del retiro más reciente al más antiguo.
         def sort_key(row):
             device, result = row
             if result is None:
@@ -269,13 +257,13 @@ class DeviceListView(APIView):
             fields = ['laboratory', 'device_type'] + audit.DEVICE_FIELDS
             audit.record(request.user, audit.Action.CREATE, audit.EntityType.DEVICE, device,
                          changes=audit.created(device, fields))
-            # RF11 (D-55): un equipo nuevo dispara el recálculo en segundo plano. Mientras tanto queda en riesgo bajo.
+            # Mientras se recalcula en segundo plano, el equipo nuevo queda en riesgo bajo.
             schedule_recalculation(KmeansRun.TriggerType.DEVICE_CHANGE, triggered_by=request.user)
         return Response({'id': device.id, 'code': device.code}, status=status.HTTP_201_CREATED)
 
 
 class DeviceDetailView(APIView):
-    """PATCH devices/{id} (administrador): ubicación, especificaciones y retiro (RN-12)."""
+    """Ubicación, especificaciones y retiro (RN-12)."""
 
     permission_classes = [IsAdmin]
 
@@ -305,8 +293,7 @@ DEVICE_HAS_INCIDENTS = 'El equipo tiene incidencias registradas y no se puede an
 
 
 class DeviceVoidView(APIView):
-    """POST devices/{id}/void (administrador, RN-26, D-56): anula un equipo registrado por error.
-    Solo si no tiene incidencias válidas: con historial, el equipo se retira (RN-12) para no perderlo."""
+    """RN-26: con historial no se anula; se retira (RN-12) para no perderlo."""
 
     permission_classes = [IsAdmin]
 
@@ -326,7 +313,7 @@ class DeviceVoidView(APIView):
 
 
 class DeviceHistoryView(APIView):
-    """GET devices/{code}: datos del equipo, riesgo vigente y evolución mensual (Figma 4.0 a 4.2)."""
+    """Datos del equipo, riesgo vigente y evolución mensual."""
 
     def get(self, request, code):
         device = _active_device(code)
@@ -388,8 +375,6 @@ class DeviceHistoryView(APIView):
 
 
 class DeviceIncidentsView(APIView):
-    """GET devices/{code}/incidents: incidencias del equipo, de la más reciente a la más antigua."""
-
     def get(self, request, code):
         device = _active_device(code)
         incidents = (
@@ -403,7 +388,7 @@ class DeviceIncidentsView(APIView):
                 'id': incident.id,
                 'incident_number': incident.incident_number,
                 'opened_at': incident.opened_at,
-                'component_name': incident.component.name,
+                'component_name': incident.component_label,
                 'priority': incident.priority,
                 'status': incident.incident_status.code,
                 'diagnosis': incident.diagnosis,

@@ -1,4 +1,4 @@
-"""Rutas de NexoLab. La API vive en /api/v1/ (sección 13)."""
+"""La API vive en /api/v1/."""
 
 from django.urls import include, path
 

@@ -14,7 +14,6 @@ function UserMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
-  // Cierra el menú al hacer clic fuera o al presionar Escape.
   useEffect(() => {
     if (!isOpen) return
 
@@ -39,7 +38,7 @@ function UserMenu() {
     navigate('/login', { replace: true })
   }
 
-  // RN-24 (D-45): el administrador cambia entre su modo y el modo técnico.
+  // RN-24
   async function toggleTechnicianMode() {
     setIsOpen(false)
     const enabled = !isTechnicianMode

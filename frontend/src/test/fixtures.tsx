@@ -1,4 +1,4 @@
-// Datos y ayudantes de prueba (D-53). Solo los usan los archivos *.test.tsx, nunca la aplicación.
+// Solo los usan los archivos *.test.tsx, nunca la aplicación.
 import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'

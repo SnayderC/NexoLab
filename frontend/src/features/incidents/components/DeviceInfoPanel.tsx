@@ -7,7 +7,6 @@ import { useDeviceInfo } from '../useDeviceInfo'
 import DetailField from './DetailField'
 import IncidentStatusBadge from './IncidentStatusBadge'
 
-// Panel derecho de "Registrar incidencia" (Figma 3.4 y 3.5).
 function DeviceInfoPanel({ deviceCode }: { deviceCode: string | null }) {
   const { data: device, isPending } = useDeviceInfo(deviceCode)
 

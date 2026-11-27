@@ -7,12 +7,10 @@ import { useVoidIncident } from '../useIncidents'
 
 type VoidIncidentButtonProps = {
   incidentNumber: string
-  // Se llama después de anular, para cerrar el modal que contiene el botón.
   onVoided: () => void
 }
 
-// "Anular incidencia" (RN-22, D-39): solo el administrador, con confirmación. No está en el Figma;
-// usa el botón y el diálogo de peligro de "Retirar equipo" (Figma 5.8).
+// RN-22
 function VoidIncidentButton({ incidentNumber, onVoided }: VoidIncidentButtonProps) {
   // RN-24: anular es función de administración; no aparece en modo técnico.
   const { canAdminister } = useCurrentUser()

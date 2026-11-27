@@ -10,7 +10,6 @@ import LaboratoryFormModal from '../components/LaboratoryFormModal'
 import LaboratoryTable from '../components/LaboratoryTable'
 import { useLaboratories, useSetLaboratoryActive } from '../useLaboratories'
 
-// Modal de formulario: cerrado, nuevo (null) o editando un laboratorio.
 type FormState = { open: false } | { open: true; laboratory: LaboratoryListItem | null }
 
 const pluralIncidents = (count: number) => (count === 1 ? '1 incidencia abierta' : `${count} incidencias abiertas`)
@@ -20,7 +19,7 @@ function LaboratoryListPage() {
   const { data: laboratories, isPending, isError, refetch } = useLaboratories()
   const setActive = useSetLaboratoryActive()
   const [form, setForm] = useState<FormState>({ open: false })
-  // Laboratorio a desactivar o activar, y si está bloqueado por incidencias abiertas (Figma 5.3).
+  // Laboratorio a desactivar o activar, y si está bloqueado por incidencias abiertas (RN-10).
   const [toggleTarget, setToggleTarget] = useState<LaboratoryListItem | null>(null)
   const isBlocked = toggleTarget !== null && toggleTarget.is_active && toggleTarget.open_incident_count > 0
 

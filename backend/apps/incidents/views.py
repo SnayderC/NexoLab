@@ -37,7 +37,7 @@ def list_item(incident):
         'incident_number': incident.incident_number,
         'device_code': incident.device.code,
         'laboratory_code': incident.device.laboratory.code,
-        'component_name': incident.component.name,
+        'component_name': incident.component_label,
         'priority': incident.priority,
         'status': incident.incident_status.code,
         'opened_at': incident.opened_at,
@@ -53,6 +53,7 @@ def detail(incident):
     return {
         **list_item(incident),
         'device_id': incident.device_id,
+        'component_other': incident.component_other,
         'description': incident.description,
         'diagnosis': incident.diagnosis,
         'notes': incident.notes,
@@ -65,8 +66,7 @@ def _get(number):
 
 
 class IncidentListView(APIView):
-    """GET incidents (con sesión, filtros y páginas de 10) · POST incidents (técnico o administrador en
-    modo técnico, RN-13 a RN-16 y RN-24)."""
+    """POST: técnico o administrador en modo técnico (RN-24)."""
 
     def get_permissions(self):
         return [CanOperateIncidents()] if self.request.method == 'POST' else [IsAuthenticated()]
@@ -116,15 +116,12 @@ class IncidentListView(APIView):
 
 
 class IncidentDetailView(APIView):
-    """GET incidents/{número}: detalle de una incidencia."""
-
     def get(self, request, number):
         return Response(detail(_get(number)))
 
 
 class IncidentCloseView(APIView):
-    """POST incidents/{número}/close (técnico o administrador en modo técnico, RN-24): RN-17 a RN-21, RN-27 y
-    recálculo INCIDENT_CLOSED."""
+    """Técnico o administrador en modo técnico (RN-24)."""
 
     permission_classes = [CanOperateIncidents]
 
@@ -132,8 +129,7 @@ class IncidentCloseView(APIView):
         incident = _get(number)
         if incident.incident_status.is_final:
             return Response({'detail': ALREADY_CLOSED, 'code': 'incident_closed'}, status=status.HTTP_409_CONFLICT)
-        # RN-27 (D-58): por trazabilidad, el técnico cierra solo lo que él registró. El administrador en modo técnico
-        # puede cerrar cualquiera, para los casos en que quien la abrió no puede hacerlo.
+        # RN-27: el administrador en modo técnico puede cerrar cualquiera, por si quien la abrió no puede.
         if not request.user.is_admin and incident.reported_by_id != request.user.id:
             return Response({'detail': NOT_REPORTER, 'code': 'not_reporter'}, status=status.HTTP_403_FORBIDDEN)
         serializer = IncidentCloseSerializer(data=request.data, context={'incident': incident})
@@ -150,7 +146,7 @@ class IncidentCloseView(APIView):
 
 
 class IncidentVoidView(APIView):
-    """POST incidents/{número}/void (administrador, RN-22). Recalcula el riesgo después de anular."""
+    """RN-22."""
 
     permission_classes = [IsAdmin]
 
@@ -160,8 +156,7 @@ class IncidentVoidView(APIView):
 
 
 class EligibleDeviceListView(APIView):
-    """GET devices/eligible?laboratory_id= o ?code=: equipos que admiten incidencias (RN-13),
-    para el formulario de registro."""
+    """Equipos que admiten incidencias (RN-13), por laboratory_id o code."""
 
     permission_classes = [IsAuthenticated]
 

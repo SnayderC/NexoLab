@@ -17,7 +17,6 @@ import DeviceIncidentsTable from '../components/DeviceIncidentsTable'
 import RiskEvolutionChart from '../components/RiskEvolutionChart'
 import { useDeviceHistory, useDeviceIncidents } from '../useDeviceHistory'
 
-// Historial del equipo (Figma 04 · Equipos): /equipos/:code
 function DeviceHistoryPage() {
   const { code = '' } = useParams()
   const navigate = useNavigate()

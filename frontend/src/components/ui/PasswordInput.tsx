@@ -6,7 +6,6 @@ type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & 
   invalid?: boolean
 }
 
-// Campo de contraseña con botón para mostrarla u ocultarla.
 function PasswordInput({ invalid, className = '', ...props }: PasswordInputProps) {
   const [isVisible, setIsVisible] = useState(false)
 

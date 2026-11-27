@@ -16,13 +16,11 @@ from .serializers import RiskLevelSerializer
 from .services import RiskCalculationError, calculate_risk
 from .summary import level_counts
 
-# Tiempo promedio de atención: incidencias cerradas en los últimos 30 días (Figma 2.0).
+# Tiempo promedio de atención: incidencias cerradas en los últimos 30 días.
 AVERAGE_WINDOW_DAYS = 30
 
 
 class RecalculateView(APIView):
-    """POST risk/recalculate: recálculo manual del riesgo (solo administrador)."""
-
     permission_classes = [IsAdmin]
 
     def post(self, request):
@@ -45,8 +43,7 @@ class RecalculateView(APIView):
 
 
 class DashboardSummaryView(APIView):
-    """GET dashboard/summary?laboratory_id=&device_type_id= (Figma 2.0 a 2.2).
-    Los indicadores son globales; los filtros solo cambian las columnas de riesgo y las incidencias abiertas."""
+    """Los indicadores son globales; los filtros solo cambian las columnas de riesgo y las incidencias abiertas."""
 
     def get(self, request):
         now = timezone.now()
@@ -109,7 +106,7 @@ class DashboardSummaryView(APIView):
                     'id': incident.id,
                     'incident_number': incident.incident_number,
                     'device_code': incident.device.code,
-                    'component_name': incident.component.name,
+                    'component_name': incident.component_label,
                     'priority': incident.priority,
                     'opened_at': incident.opened_at,
                     # RN-27: el frontend muestra "Cerrar" solo a quien la registró.

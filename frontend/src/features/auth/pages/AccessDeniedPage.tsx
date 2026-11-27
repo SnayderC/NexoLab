@@ -11,8 +11,7 @@ type AccessDeniedPageProps = {
   switchToTechnicianMode?: boolean
 }
 
-// Figma "5.19 Acceso restringido": un técnico entra a una ruta de administración (RN-06).
-// También la ve el administrador que entra a una sección de otro modo (RN-24, D-45).
+// Un técnico entra a una ruta de administración (RN-06), o el administrador a una sección de otro modo (RN-24).
 function AccessDeniedPage({
   message = 'Esta sección es solo para administradores.',
   switchToTechnicianMode,

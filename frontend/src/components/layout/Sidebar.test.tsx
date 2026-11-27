@@ -7,7 +7,7 @@ function links() {
   return screen.getAllByRole('link').map((link) => link.textContent)
 }
 
-// RN-24 (D-45): cada rol y cada modo ve solo su menú.
+// RN-24: cada rol y cada modo ve solo su menú.
 describe('Menú lateral', () => {
   it('el técnico registra incidencias y no ve Administración', () => {
     render(withSession(sessionUser('TECHNICIAN'), <Sidebar open={false} onClose={() => {}} />))

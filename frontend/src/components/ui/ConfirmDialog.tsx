@@ -9,9 +9,8 @@ type ConfirmDialogProps = {
   title: string
   message: string
   confirmLabel: string
-  // null quita el botón de cancelar, para avisos de un solo botón como "Entendido" (Figma 5.3).
+  // null quita el botón de cancelar, para avisos de un solo botón.
   cancelLabel?: string | null
-  // "danger" para acciones como retirar un equipo.
   variant?: 'primary' | 'danger'
 }
 

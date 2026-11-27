@@ -1,4 +1,4 @@
-"""Pruebas de la bitácora de cambios administrativos (D-52). Ejecutar: python manage.py test"""
+"""Pruebas de la bitácora de cambios administrativos."""
 
 import json
 

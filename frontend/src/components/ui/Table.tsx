@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 export type TableColumn<T> = {
   key: string
   header: string
-  // Clases extra para la celda: ancho, alineación, color del texto…
   className?: string
   render: (row: T) => ReactNode
 }
@@ -14,22 +13,17 @@ type TableProps<T> = {
   getRowKey: (row: T) => string | number
   // Descripción para lectores de pantalla. Si hay `title`, se usa el título.
   caption: string
-  // Título visible sobre la tabla, como "Incidencias abiertas" en el dashboard.
   title?: string
-  // Control a la derecha del título, por ejemplo "Minimizar".
   titleAction?: ReactNode
   // Plegada: solo se ve el título (necesita `title`).
   collapsed?: boolean
   // id del contenido plegable, para aria-controls del botón que lo pliega.
   contentId?: string
-  // default: cabecera de 56 px y 11 px (tablas de administración).
-  // compact: cabecera de 40 px y 12 px (tabla del dashboard).
   variant?: 'default' | 'compact'
   emptyState?: ReactNode
   footer?: ReactNode
-  // Clases extra para una fila, por ejemplo para resaltar la recién registrada.
   getRowClassName?: (row: T) => string
-  // Ancho mínimo en tablet (D-51), como clase completa de Tailwind. Por defecto, 720 px.
+  // Clase completa de Tailwind (no se puede armar con texto). Por defecto, 720 px.
   tabletMinWidthClass?: string
 }
 
@@ -38,16 +32,13 @@ const headerClasses = {
   compact: 'h-10 px-5 text-xs',
 }
 
-// default: texto de 12 px y filas altas (lista de incidencias, administración).
-// compact: texto de 14 px y filas de 48 px (dashboard).
 const cellClasses = {
   default: 'px-3 py-4 text-xs leading-4.5',
   compact: 'h-12 px-5 py-2',
 }
 
-// Encabezado fijo bajo la barra superior (top-16) y pie opcional.
-// D-51: por debajo de 1440 px la tabla conserva un ancho mínimo y se desplaza de lado dentro de su caja, en lugar
-// de cortar columnas; ahí el encabezado ya no queda fijo al bajar (con 1440 px o más, igual que el Figma).
+// Por debajo de 1440 px la tabla conserva un ancho mínimo y se desplaza de lado en lugar de cortar columnas;
+// ahí el encabezado ya no queda fijo al bajar.
 function Table<T>({
   columns,
   rows,

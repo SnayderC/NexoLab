@@ -1,7 +1,6 @@
 import Skeleton from '../../../components/ui/Skeleton'
 import TableSkeleton from '../../../components/ui/TableSkeleton'
 
-// Esqueletos del Figma "4.3 Historial / Cargando".
 function DeviceHistorySkeleton() {
   return (
     <div className="flex flex-col gap-5" aria-hidden>

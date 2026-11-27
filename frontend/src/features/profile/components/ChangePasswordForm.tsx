@@ -34,7 +34,6 @@ function Requirement({ met, children }: { met: boolean; children: string }) {
   )
 }
 
-// Tarjeta "Cambiar contraseña" (Figma 6.0 a 6.3).
 function ChangePasswordForm() {
   const { showToast } = useToast()
   const mutation = useMutation({

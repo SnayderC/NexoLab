@@ -216,6 +216,56 @@ el servidor. Hay que tomarlo de nuevo de `frontend/src/lib/apiClient.ts`. Agrega
 **Capturas nuevas sugeridas:** el dashboard con la sección minimizada, el calendario del cierre con los días en gris
 y dos pestañas abiertas con usuarios distintos.
 
+### 8.3 Campo "¿Qué componente?" con "Otro" (26/11/2026, D-62)
+
+La MSc pidió que, al elegir "Otro" en "Componente afectado", aparezca un campo para escribir cuál es. Ya está hecho:
+el campo es obligatorio en ese caso (de 3 a 60 caracteres), se guarda en una columna nueva de la base de datos y en
+toda la aplicación se muestra como "Otro: Proyector".
+
+**Cifras que cambian otra vez:** las pruebas pasan de 136 a **139: 116 del backend y 23 del frontend** (ejecución del
+26/11/2026, todas correctas).
+- **Tabla 47:** Incidencias y reportes **29**; Frontend **23**; Total **139**. Las demás filas quedan igual.
+- Todo lo que en la sección 8.1 dice "136", "115" o "21" pasa a "139", "116" y "23".
+
+**Tabla 6 (RF06), "Criterios de aceptación".** Agregar al final:
+
+> CA08: al seleccionar «Otro» como componente afectado, solicitar que se especifique cuál es antes de guardar el
+> registro.
+
+**Tabla 6 (RF06), "Observaciones / restricciones".** Después de "…se requiere una descripción mínima de 20
+caracteres." agregar:
+
+> En ese caso, el nombre del componente también es obligatorio y admite entre 3 y 60 caracteres.
+
+**Tabla 29 (HU05), "Criterios de aceptación".** Agregar al final:
+
+> CA09: especificar el componente afectado cuando se seleccione la opción «Otro».
+
+**Sección 4.3 (base de datos), párrafo de trx_incidents.** Reemplazar "Cada incidencia se relaciona con un equipo, un
+componente y un estado." por:
+
+> Cada incidencia se relaciona con un equipo, un componente y un estado; cuando el componente es «Otro», el campo
+> component_other almacena el nombre del componente indicado por el técnico.
+
+**Figura del modelo entidad-relación y diagrama de clases.** Agregar el campo `component_other` a `trx_incidents`
+(clase `Incident`). Siguen siendo 15 tablas y 20 relaciones.
+
+**Fragmento 3 (IncidentForm.tsx).** El código cambió: el esquema tiene el campo `component_other` y una segunda
+validación para "Otro". Hay que tomarlo de nuevo de `frontend/src/features/incidents/components/IncidentForm.tsx`. En
+la explicación, después de "…se exige una descripción más detallada, de al menos 20 caracteres." agregar:
+
+> Además, aparece el campo «¿Qué componente?», donde el técnico escribe el nombre del componente afectado, por
+> ejemplo un proyector o una cámara web. Este campo es obligatorio cuando se elige «Otro» y desaparece si se
+> selecciona un componente de la lista; el servidor repite esta validación antes de guardar.
+
+**Tabla 48 (casos de prueba).** Agregar:
+
+| Funcionalidad probada | Entrada o acción | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|
+| CP47. Componente "Otro" | Registrar una incidencia con «Otro» sin especificar el componente, y luego escribiendo «Proyector» | Rechazar el primer registro y guardar el segundo | Se muestra «Escribe qué componente está afectado»; luego la incidencia aparece como «Otro: Proyector» | Cumple |
+
+**Captura nueva sugerida:** el formulario de registro con "Otro" elegido y el campo "¿Qué componente?" lleno.
+
 ---
 
 ## Lista de verificación
@@ -227,5 +277,5 @@ y dos pestañas abiertas con usuarios distintos.
 - [ ] Ajustar la explicación del Fragmento 16 (sección 5)
 - [ ] Aplicar la prueba de usabilidad y poner sus resultados (sección 6)
 - [ ] Completar el anexo 8.B (sección 6)
-- [ ] Agregar los cambios pedidos por la MSc y las cifras nuevas: 136 pruebas (sección 8)
+- [ ] Agregar los cambios pedidos por la MSc y las cifras nuevas: 139 pruebas (secciones 8 y 8.3)
 - [ ] Actualizar el índice de figuras y tablas al final (en Word: clic derecho → Actualizar campos)

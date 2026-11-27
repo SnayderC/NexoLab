@@ -1,10 +1,10 @@
 """
-Inventario e historial de demostración del Bloque H para seed_demo (D-42).
+Inventario e historial de demostración del Bloque H para seed_demo.
 
 - Inventario: 10 laboratorios (H101 a H109, con H106A y H106B). Cada uno tiene 30 computadoras (H107 tiene 60),
   una PC del docente, 1 o 2 aires acondicionados y 1 o 2 televisores. H103 y H104 tienen PCs gamer con un UPS
   por puesto; H105 tiene computadoras todo en uno. El monitor, el teclado y el mouse son parte de cada PC: si
-  fallan, se registran como componente afectado de la PC (D-02).
+  fallan, se registran como componente afectado de la PC.
 - Historial: incidencias de mayo a octubre de 2026 (más unas abiertas a fines de octubre e inicios de noviembre)
   con patrones realistas: pocos equipos problemáticos, la mayoría con pocas fallas, los aires fallan más en los
   meses de calor y unos equipos se retiran con "Requiere reemplazo".
@@ -30,7 +30,6 @@ PERIOD_END = date(2026, 10, 30)
 OPEN_START = date(2026, 10, 22)
 OPEN_END = date(2026, 11, 4)
 
-# ---------- Inventario ----------
 
 # (código, nombre, ubicación, tipo de computadora, cantidad de PCs, aires, televisores)
 LABORATORIES = [
@@ -110,7 +109,6 @@ def build_inventory() -> list[DemoDevice]:
     return devices
 
 
-# ---------- Tipos de falla ----------
 
 @dataclass
 class FailureType:
@@ -214,7 +212,6 @@ RETIREMENT_FAILURE_INDEX = {'PC': 0, 'UPS': 2, 'TV': 2}
 AC_MONTH_WEIGHTS = {5: 5, 6: 4, 7: 1, 8: 1, 9: 2, 10: 4}
 
 
-# ---------- Generación ----------
 
 @dataclass
 class DemoIncident:

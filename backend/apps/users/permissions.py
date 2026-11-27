@@ -1,16 +1,15 @@
 from rest_framework.permissions import BasePermission
 
-# Clave de la sesión donde se guarda el modo técnico del administrador (RN-24, D-45).
+# RN-24: el modo técnico vive en la sesión, no en la tabla de usuarios.
 TECHNICIAN_MODE_KEY = 'technician_mode'
 
 
 def is_technician_mode(request) -> bool:
-    """True si un administrador activó el modo técnico en esta sesión."""
     return bool(request.user.is_admin and request.session.get(TECHNICIAN_MODE_KEY))
 
 
 class IsAdmin(BasePermission):
-    """Solo el rol Administrador. Un técnico recibe 403 (RN-06)."""
+    """RN-06: un técnico recibe 403."""
 
     message = 'Esta sección es solo para administradores.'
 
@@ -20,8 +19,7 @@ class IsAdmin(BasePermission):
 
 
 class CanOperateIncidents(BasePermission):
-    """RN-24: registrar y cerrar incidencias es trabajo del técnico. Un administrador solo puede hacerlo
-    con el modo técnico activo; sin él recibe 403."""
+    """RN-24: un administrador solo puede registrar y cerrar con el modo técnico activo."""
 
     message = 'Activa el modo técnico para registrar o cerrar incidencias.'
 

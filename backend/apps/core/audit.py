@@ -1,5 +1,5 @@
 """
-Bitácora de cambios administrativos (D-52, tabla hst_audit_logs).
+Bitácora de cambios administrativos (tabla hst_audit_logs).
 
 Uso, dentro de la misma transacción que el cambio (si el cambio se deshace, la entrada también):
 
@@ -22,7 +22,6 @@ USER_FIELDS = ['first_name', 'last_name', 'email', 'role', 'is_active']
 LABORATORY_FIELDS = ['code', 'name', 'location', 'station_count', 'responsible_technician', 'is_active']
 DEVICE_FIELDS = ['physical_location', 'specifications', 'device_status']
 
-# Nombres en español de los campos, para la pantalla Bitácora.
 FIELD_LABELS = {
     'first_name': 'Nombres',
     'last_name': 'Apellidos',
@@ -62,12 +61,10 @@ def diff(before, after):
 
 
 def created(instance, fields):
-    """Al crear, cada campo pasa de vacío a su valor."""
     return {field: [None, value] for field, value in snapshot(instance, fields).items() if value not in (None, '')}
 
 
 def label_for(instance):
-    """Texto que identifica al elemento en la bitácora."""
     for attribute in ('incident_number', 'code', 'email'):
         if value := getattr(instance, attribute, None):
             return str(value)

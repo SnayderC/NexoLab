@@ -8,7 +8,6 @@ import UserMenu from './UserMenu'
 // adminOnly: administración. technicianWork: registrar incidencias (RN-24).
 type RouteHandle = { title?: string; adminOnly?: boolean; technicianWork?: boolean }
 
-// onOpenMenu: abre el menú lateral desplegable en tablet (D-51).
 function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { canAdminister, canOperateIncidents, isTechnicianMode } = useCurrentUser()
   // Cada ruta declara su título en app/router.tsx (handle.title). Las anidadas se unen con " › ",

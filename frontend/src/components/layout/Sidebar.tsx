@@ -28,7 +28,6 @@ const adminLinks = [
   { to: '/admin/equipos', label: 'Equipos', icon: Monitor },
   { to: '/admin/catalogo', label: 'Catálogo de equipos', icon: Layers },
   { to: '/admin/usuarios', label: 'Usuarios', icon: Users },
-  // D-52
   { to: '/admin/bitacora', label: 'Bitácora', icon: History },
 ]
 
@@ -42,7 +41,6 @@ function Sidebar({ open, onClose }: SidebarProps) {
   const { canAdminister, canOperateIncidents } = useCurrentUser()
   const visibleLinks = mainLinks.filter((link) => !link.technicianWork || canOperateIncidents)
 
-  // Escape cierra el menú desplegable.
   useEffect(() => {
     if (!open) return
     const handleKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()
@@ -52,7 +50,6 @@ function Sidebar({ open, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Fondo oscurecido detrás del menú desplegable (solo tablet). */}
       {open && <div className="fixed inset-0 z-20 bg-overlay xl:hidden" onClick={onClose} aria-hidden />}
       <aside
         id="menu-principal"

@@ -8,8 +8,7 @@ from .models import Device, DeviceStatus, DeviceType, Laboratory
 
 
 class LaboratoryListSerializer(serializers.ModelSerializer):
-    """Laboratorio con lo que muestra la tabla del Figma 5.0. Los conteos vienen anotados
-    en la consulta (selectors.laboratories_with_counts) y la composición por tipo, del contexto."""
+    """Los conteos vienen anotados en la consulta (selectors.laboratories_with_counts)."""
 
     responsible_technician_id = serializers.IntegerField(read_only=True)
     responsible_name = serializers.SerializerMethodField()
@@ -44,7 +43,7 @@ class LaboratoryListSerializer(serializers.ModelSerializer):
 
 
 class LaboratoryWriteSerializer(serializers.ModelSerializer):
-    """Crear y editar un laboratorio (Figma 5.1 y 5.2). RN-10 se valida en la vista."""
+    """RN-10 se valida en la vista."""
 
     responsible_technician_id = serializers.PrimaryKeyRelatedField(
         source='responsible_technician', queryset=User.objects.all(), allow_null=True, required=False
@@ -81,13 +80,12 @@ class LaboratoryWriteSerializer(serializers.ModelSerializer):
         return user
 
     def validate_location(self, value):
-        # Una ubicación vacía se guarda como NULL.
         value = (value or '').strip()
         return value or None
 
 
 class DeviceTypeSerializer(serializers.ModelSerializer):
-    """Tipo del catálogo (Figma 5.9). active_device_count viene anotado en la consulta."""
+    """active_device_count viene anotado en la consulta."""
 
     active_device_count = serializers.IntegerField(read_only=True)
 
@@ -96,12 +94,12 @@ class DeviceTypeSerializer(serializers.ModelSerializer):
         fields = ['id', 'code', 'name', 'is_selected', 'is_active', 'active_device_count']
 
 
-# D-37: el código del tipo es parte del código del equipo (RN-11), por eso tiene de 2 a 5 letras.
+# El código del tipo es parte del código del equipo (RN-11), por eso tiene de 2 a 5 letras.
 TYPE_CODE_PATTERN = re.compile(r'^[A-Z]{2,5}$')
 
 
 class DeviceTypeCreateSerializer(serializers.ModelSerializer):
-    """Agregar un tipo al catálogo (Figma 5.10). RN-09: entra sin seleccionar."""
+    """RN-09: entra sin seleccionar."""
 
     class Meta:
         model = DeviceType
@@ -124,7 +122,7 @@ class DeviceTypeCreateSerializer(serializers.ModelSerializer):
 
 
 class DeviceTypeSelectionSerializer(serializers.Serializer):
-    """Tipos seleccionados del catálogo (RN-07: al menos uno)."""
+    """RN-07: al menos uno."""
 
     selected_ids = serializers.ListField(child=serializers.IntegerField(), allow_empty=True)
 
@@ -137,15 +135,13 @@ class DeviceTypeSelectionSerializer(serializers.Serializer):
         return ids
 
 
-# RN-11 (D-43): formato LAB-TIPO-NN. LAB es el código del laboratorio, sea cual sea (H103, H106A, LAB-2);
-# TIPO, el código del tipo (2 a 5 letras), y NN, un número de 2 o 3 cifras. D-21 exige además que empiece
-# con el laboratorio y el tipo elegidos.
+# RN-11: LAB-TIPO-NN. LAB es cualquier código de laboratorio (H103, H106A, LAB-2) y NN tiene 2 o 3 cifras.
 DEVICE_CODE_PATTERN = re.compile(r'^[A-Z0-9][A-Z0-9-]{0,9}-[A-Z]{2,5}-\d{2,3}$')
 FORMAT_MESSAGE = 'El código debe tener el formato LAB-TIPO-NN, por ejemplo H103-PC-13 o H106A-PC-05'
 
 
 class DeviceCreateSerializer(serializers.ModelSerializer):
-    """Nuevo equipo (Figma 5.6 y 5.7). Siempre empieza activo."""
+    """Siempre empieza activo."""
 
     laboratory_id = serializers.PrimaryKeyRelatedField(source='laboratory', queryset=Laboratory.objects.all())
     device_type_id = serializers.PrimaryKeyRelatedField(source='device_type', queryset=DeviceType.objects.all())
@@ -179,7 +175,7 @@ class DeviceCreateSerializer(serializers.ModelSerializer):
         return device_type
 
     def validate(self, attrs):
-        # D-21: el código empieza con el laboratorio y el tipo elegidos.
+        # El código debe empezar con el laboratorio y el tipo elegidos.
         prefix = f"{attrs['laboratory'].code}-{attrs['device_type'].code}-"
         if not attrs['code'].startswith(prefix):
             raise serializers.ValidationError({'code': [f'El código debe empezar con {prefix}']})
@@ -193,8 +189,7 @@ class DeviceCreateSerializer(serializers.ModelSerializer):
 
 
 class DeviceUpdateSerializer(serializers.Serializer):
-    """Editar un equipo (Figma 5.8). D-20: el código, el laboratorio y el tipo no cambian;
-    pasar a RETIRED lo retira (RN-12) y un retirado no vuelve a activo."""
+    """El código, el laboratorio y el tipo no cambian. Pasar a RETIRED lo retira (RN-12) y no hay vuelta atrás."""
 
     physical_location = serializers.CharField(max_length=100, allow_blank=True, allow_null=True, required=False)
     specifications = serializers.CharField(allow_blank=True, allow_null=True, required=False)

@@ -1,5 +1,3 @@
-"""Registrar, cerrar y anular incidencias (RN-13 a RN-22)."""
-
 from django.db import connection, transaction
 from django.utils import timezone
 
@@ -58,7 +56,7 @@ def close_incident(incident: Incident, data, closed_by) -> Incident:
         incident.notes = data.get('notes')
         incident.closed_at = data['closed_at']
         incident.closed_by = closed_by  # RN-15
-        # RN-18: minutos entre la falla y el cierre, calculados por el backend.
+        # RN-18
         incident.resolution_time_minutes = int((incident.closed_at - incident.opened_at).total_seconds() // 60)
         incident.save()
 
@@ -66,15 +64,13 @@ def close_incident(incident: Incident, data, closed_by) -> Incident:
         if action.is_retirement_action:
             retire_device(incident.device, retired_at=incident.closed_at)
 
-        # D-55: el riesgo se recalcula en segundo plano (Celery) después de confirmar el cierre. Un fallo del
-        # modelo no deshace el cierre: la ejecución queda FAILED y el riesgo anterior sigue vigente.
+        # Se encola al confirmar: un fallo del modelo no deshace el cierre (la ejecución queda FAILED).
         schedule_recalculation(KmeansRun.TriggerType.INCIDENT_CLOSED, triggered_by=closed_by, incident=incident)
     return incident
 
 
 def void_incident(incident: Incident, voided_by) -> None:
-    """RN-22: anular una incidencia registrada por error. Deja de contar en el riesgo y los indicadores,
-    así que el riesgo se recalcula (disparador MANUAL: lo pidió el administrador, D-39)."""
+    """RN-22: deja de contar en el riesgo y los indicadores, así que el riesgo se recalcula."""
     with transaction.atomic():
         incident.is_active = False
         incident.save(update_fields=['is_active', 'updated_at'])

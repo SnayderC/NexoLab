@@ -2,7 +2,6 @@ import { Sparkles } from 'lucide-react'
 import Skeleton from '../../../components/ui/Skeleton'
 import { CARD_LIMIT } from '../../devices/components/riskStyles'
 
-// Esqueletos del Figma "2.3 Dashboard / Cargando".
 
 export function KpiRowSkeleton() {
   return (

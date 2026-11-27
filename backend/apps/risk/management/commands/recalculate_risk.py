@@ -1,5 +1,5 @@
 """
-Recalcula el riesgo de los equipos con K-Means (sección 10).
+Recalcula el riesgo de los equipos con K-Means.
 
 Uso:  python manage.py recalculate_risk            (disparador MANUAL, lanzado por el sistema)
       python manage.py recalculate_risk --initial  (carga inicial con el dataset de Kaggle, INITIAL_LOAD)

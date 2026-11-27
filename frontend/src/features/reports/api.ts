@@ -2,7 +2,7 @@ import { apiRequest } from '../../lib/apiClient'
 import type { RiskLevelCode } from '../../types/catalog'
 import type { Priority } from '../../types/incident'
 
-// Usa la API real: GET reports/summary (D-40). Los conteos los calcula el backend.
+// Los conteos los calcula el backend.
 
 export type ReportFilters = {
   // Fechas aaaa-mm-dd en hora de Ecuador.

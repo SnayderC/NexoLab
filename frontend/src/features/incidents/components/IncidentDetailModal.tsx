@@ -14,7 +14,6 @@ type IncidentDetailModalProps = {
   onClose: () => void
 }
 
-// Figma "3.3 Incidencias / Detalle de incidencia cerrada".
 function IncidentDetailModal({ incidentNumber, onClose }: IncidentDetailModalProps) {
   const { data: incident } = useIncident(incidentNumber)
 

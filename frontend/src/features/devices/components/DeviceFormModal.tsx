@@ -22,8 +22,7 @@ const statusOptions = [
 
 const FORMAT_MESSAGE = 'El código debe tener el formato LAB-TIPO-NN, por ejemplo H103-PC-13 o H106A-PC-05'
 
-// RN-11: formato LAB-TIPO-NN y, además, que empiece con el laboratorio y el tipo elegidos (D-21).
-// El backend vuelve a validar las dos reglas.
+// RN-11: LAB-TIPO-NN y que empiece con el laboratorio y el tipo elegidos. El backend lo vuelve a validar.
 const buildDeviceSchema = ({ laboratories, deviceTypes }: DeviceOptions) =>
   z
   .object({
@@ -57,8 +56,6 @@ type DeviceFormModalProps = {
   onClose: () => void
 }
 
-// Modal del Figma 5.6 "Nuevo equipo", 5.7 "Código con formato inválido" y 5.8 "Editar / Confirmar retiro".
-// Espera las opciones de la API antes de armar el formulario.
 function DeviceFormModal(props: DeviceFormModalProps) {
   const { options, isPending } = useDeviceOptions()
   return isPending ? null : <DeviceForm {...props} options={options} />
@@ -128,7 +125,7 @@ function DeviceForm({ device, onClose, options }: DeviceFormModalProps & { optio
   }
 
   function submit(values: DeviceFormValues) {
-    // Retirar es definitivo: se confirma antes de guardar (Figma 5.8).
+    // Retirar es definitivo: se confirma antes de guardar.
     if (isEditing && !isRetired && values.status === 'RETIRED') setPendingRetire(values)
     else save(values)
   }

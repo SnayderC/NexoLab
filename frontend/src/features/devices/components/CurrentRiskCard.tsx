@@ -19,7 +19,6 @@ type CurrentRiskCardProps = {
   risk: NonNullable<DeviceHistory['current_risk']>
 }
 
-// Tarjeta "Riesgo actual" del Figma 4.0 (K-Means) y 4.1 (sin historial suficiente).
 function CurrentRiskCard({ risk }: CurrentRiskCardProps) {
   const level = risk.risk_level
   const hasHistory = risk.classification_method === 'KMEANS'

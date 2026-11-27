@@ -12,8 +12,7 @@ class RoleSerializer(serializers.ModelSerializer):
 
 
 class SessionUserSerializer(serializers.ModelSerializer):
-    """Usuario de la sesión, con el rol unido. Los nombres coinciden con la BD (snake_case);
-    nunca incluye la contraseña."""
+    """Nunca incluye la contraseña."""
 
     role = RoleSerializer(read_only=True)
     last_login_at = serializers.DateTimeField(source='last_login', read_only=True)
@@ -53,7 +52,7 @@ class ChangePasswordSerializer(serializers.Serializer):
 
 
 def validate_password_for(value, user):
-    """RN-04: los 4 validadores de Django, con los mensajes como lista."""
+    """RN-04."""
     try:
         validate_password(value, user=user)
     except DjangoValidationError as error:
@@ -62,7 +61,7 @@ def validate_password_for(value, user):
 
 
 class UserListSerializer(serializers.ModelSerializer):
-    """Usuario de la tabla del Figma 5.15. Los conteos vienen anotados en la consulta."""
+    """Los conteos vienen anotados en la consulta."""
 
     role = RoleSerializer(read_only=True)
     last_login_at = serializers.DateTimeField(source='last_login', read_only=True)
@@ -94,7 +93,7 @@ class UserListSerializer(serializers.ModelSerializer):
 
 
 class UserWriteSerializer(serializers.ModelSerializer):
-    """Crear (con contraseña temporal, RN-03) y editar un usuario (Figma 5.16 y 5.17)."""
+    """Al crear pide una contraseña temporal (RN-03)."""
 
     role_id = serializers.PrimaryKeyRelatedField(source='role', queryset=Role.objects.all())
     temporary_password = serializers.CharField(write_only=True, trim_whitespace=False, required=False)

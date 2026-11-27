@@ -1,5 +1,5 @@
 """
-Análisis del número de grupos k (D-57): método del codo y coeficiente de silueta para k = 2 a 8.
+Análisis del número de grupos k: método del codo y coeficiente de silueta para k = 2 a 8.
 
 Uso:  python manage.py analizar_k [--salida ../docs/evidencias]
 
@@ -94,7 +94,7 @@ def svg_chart(title, series, y_label, path):
 
 
 class Command(BaseCommand):
-    help = 'Método del codo y silueta para justificar k = 3 (D-57).'
+    help = 'Método del codo y silueta para justificar k = 3.'
 
     def add_arguments(self, parser):
         # Con Docker, la carpeta docs/ no está dentro del contenedor: se usa --salida dentro de backend/ y se mueve.
@@ -115,7 +115,7 @@ class Command(BaseCommand):
         evaluated = [(name, key, rows, color, evaluate(rows)) for name, key, rows, color in datasets]
 
         lines = [
-            f'# Análisis del número de grupos k (D-57) — {timezone.localtime(now):%d/%m/%Y %H:%M}',
+            f'# Análisis del número de grupos k — {timezone.localtime(now):%d/%m/%Y %H:%M}',
             '',
             'Mismo preprocesamiento y parámetros que el modelo: `StandardScaler` y `KMeans(random_state=42, n_init=10)`.',
             'Generado con `python manage.py analizar_k`.',

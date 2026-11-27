@@ -4,11 +4,7 @@ import type { Priority } from '../../types/incident'
 import type { ClassificationMethod } from '../../types/risk'
 import type { DeviceRiskItem } from './types'
 
-// Usa la API real: GET devices, POST devices, PATCH devices/{id}, GET devices/{code},
-// GET devices/{code}/incidents, GET device-types y GET laboratories (sección 13).
-// El riesgo es el resultado vigente del modelo K-Means guardado en la base.
 
-// ---------- Opciones de filtros y formularios ----------
 
 export type LaboratoryOption = { id: number; code: string }
 export type DeviceTypeOption = { id: number; code: string; name: string }
@@ -32,7 +28,6 @@ export async function getDeviceOptions(): Promise<DeviceOptions> {
   }
 }
 
-// ---------- Historial del equipo (Figma 04 · Equipos) ----------
 
 export const HISTORY_PAGE_SIZE = 10
 
@@ -124,7 +119,6 @@ export function getDeviceIncidents(code: string, page: number): Promise<DeviceIn
   return requestDevice<DeviceIncidentPage>(code, `/devices/${encodeURIComponent(code)}/incidents?page=${page}`)
 }
 
-// ---------- Administración de equipos (Figma 5.4 a 5.8) ----------
 
 export const DEVICE_PAGE_SIZE = 10
 
@@ -162,11 +156,10 @@ export type DeviceInput = {
   specifications: string | null
 }
 
-// El backend rechazó el código: formato inválido (RN-11), prefijo distinto (D-21) o duplicado.
+// El backend rechazó el código: formato inválido (RN-11), prefijo distinto o duplicado.
 export class DeviceCodeError extends Error {}
 
-// RN-11 (D-43): formato LAB-TIPO-NN con cualquier código de laboratorio (H103-PC-13, H106A-PC-05)
-// y un número de 2 o 3 cifras. El backend aplica la misma regla.
+// RN-11: LAB-TIPO-NN (H103-PC-13, H106A-PC-05). El backend aplica la misma regla.
 export const DEVICE_CODE_PATTERN = /^[A-Z0-9][A-Z0-9-]{0,9}-[A-Z]{2,5}-\d{2,3}$/
 
 export function listDevices(filters: DeviceListFilters): Promise<{ items: DeviceListItem[]; total: number }> {
@@ -194,7 +187,7 @@ export async function createDevice(input: DeviceInput): Promise<void> {
   }
 }
 
-// D-20: el código, el laboratorio y el tipo no se editan. Pasar a RETIRED retira el equipo (RN-12).
+// El código, el laboratorio y el tipo no se editan. Pasar a RETIRED retira el equipo (RN-12).
 export async function updateDevice(
   id: number,
   input: { physical_location: string | null; specifications: string | null; status: DeviceStatusCode },
@@ -205,7 +198,7 @@ export async function updateDevice(
 // El equipo tiene incidencias: no se anula, se retira (RN-26).
 export class DeviceHasIncidentsError extends Error {}
 
-// RN-26 (D-56): anula un equipo registrado por error (solo administrador y sin incidencias).
+// RN-26
 export async function voidDevice(id: number): Promise<void> {
   try {
     await apiRequest(`/devices/${id}/void`, { method: 'POST' })

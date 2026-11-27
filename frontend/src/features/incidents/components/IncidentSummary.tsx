@@ -3,7 +3,6 @@ import { formatDateTime } from '../../../lib/formatDate'
 import type { IncidentDetail } from '../api'
 import DetailField from './DetailField'
 
-// Recuadro gris con los datos de la incidencia (modales de detalle y de cierre).
 function IncidentSummary({ incident }: { incident: IncidentDetail }) {
   return (
     <div className="flex flex-col gap-4 rounded-lg bg-background p-5">

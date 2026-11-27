@@ -4,7 +4,6 @@ import { controlClasses } from './controlStyles'
 
 type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
-// Campo de búsqueda con lupa a la izquierda.
 function SearchInput({ className = '', ...props }: SearchInputProps) {
   return (
     <div className={`relative ${className}`}>

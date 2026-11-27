@@ -326,7 +326,7 @@ Cada regla se aplica en el **backend**. El frontend puede validarlas antes para 
 - **RN-13** Solo se registran incidencias en equipos con estado ACTIVE, `is_active = true`, de un laboratorio activo y de un tipo seleccionado.
 - **RN-14** `incident_number` lo genera el backend con el formato `INC-AAAA-NNNN`, correlativo por año.
 - **RN-15** `reported_by` y `closed_by` son siempre el usuario autenticado. **Nunca** se aceptan desde el cliente.
-- **RN-16** `description` entre 10 y 500 caracteres. `opened_at` no puede ser futura.
+- **RN-16** `description` entre 10 y 500 caracteres. `opened_at` no puede ser futura. Con el componente "Otro", `component_other` es obligatorio (3 a 60 caracteres); con cualquier otro, se guarda vacío (D-62).
 - **RN-17** Para cerrar: `diagnosis` obligatorio (10–500 caracteres; en pantalla se llama "Solución aplicada", D-44), `resolution_action` obligatoria ("Resultado de la atención") y `closed_at` posterior o igual a `opened_at` y no futura.
 - **RN-18** Al cerrar, `resolution_time_minutes = closed_at − opened_at` (en minutos, calculado por el backend).
 - **RN-19** Si la acción tiene `is_retirement_action = true`, el equipo pasa a RETIRED con `retired_at = closed_at`. **En la misma transacción** que el cierre.
@@ -659,7 +659,8 @@ Orden acordado: **primero la interfaz con datos de demostración, después el ba
 - [x] El técnico que abre una incidencia es quien la cierra; el administrador en modo técnico, cualquiera (RN-27, D-58).
 - [x] Calendario del cierre limitado entre la apertura y el momento actual (D-61).
 - [x] Una sesión por pestaña: administrador y técnico a la vez en el mismo navegador (D-59).
-- 115 pruebas del backend y 21 del frontend (136 en total).
+- [x] Con el componente "Otro", un campo para escribir qué componente es (D-62, DBML v4.2; pedido de la MSc, 26/11/2026).
+- 116 pruebas del backend y 23 del frontend (139 en total).
 
 ---
 
@@ -751,6 +752,7 @@ Orden acordado: **primero la interfaz con datos de demostración, después el ba
 | D-59 | **Una sesión por pestaña** (pedido de la MSc, 23/11/2026): se puede tener al administrador en una pestaña y al técnico en otra. `apps/users/middleware.py` (`TabSessionMiddleware`, reemplaza a `SessionMiddleware`) lee la llave de la sesión de la cabecera `X-Session-Key` en lugar de la cookie `sessionid`, la devuelve en cada respuesta (vacía cuando la sesión terminó) y borra la cookie antigua. `apiClient` la guarda en `sessionStorage`, que es propio de cada pestaña. Todo lo demás sigue igual: sesión de Django en `django_session`, 8 horas, modo técnico (RN-24), CSRF, 401 al vencer (D-47) y límite de intentos (RN-25). Sin tablas nuevas. `apps/core/testing.py` da a las pruebas un cliente que se comporta como una pestaña. 2 pruebas del backend y 1 del frontend; verificado de punta a punta por el proxy de Vite con dos sesiones en el mismo navegador | Con la cookie, todas las pestañas del navegador comparten la sesión: entrar como técnico en una cambia también la otra. **Costo:** la llave ya no está en una cookie `httpOnly`, así que un código malicioso inyectado en la página (XSS) podría leerla; se mitiga porque React escapa todo lo que muestra y la aplicación no inserta HTML. Cerrar la pestaña obliga a volver a iniciar sesión, y una pestaña abierta desde un enlace de la aplicación hereda la sesión |
 | D-60 | **Incidencias abiertas plegables** en el dashboard (pedido de la MSc, 23/11/2026): botón "Minimizar / Mostrar" junto al título; plegada, el título muestra cuántas hay. El navegador recuerda la elección (`localStorage`, solo una preferencia visual). `Table` acepta `titleAction` y `collapsed` | Con muchas incidencias abiertas, los grupos de riesgo quedaban muy abajo |
 | D-61 | **Calendario del cierre limitado** (pedido de la MSc, 23/11/2026): el campo "Fecha y hora de cierre" tiene `min` = apertura y `max` = momento en que se abre el formulario, así que el calendario del navegador muestra en gris y no deja elegir los demás días. Debajo dice "Desde la apertura (dd/mm/aaaa hh:mm) hasta ahora". El backend ya lo validaba (RN-17). 1 prueba del frontend | Evita el error antes de enviar, en lugar de mostrarlo después |
+| D-62 | **"¿Qué componente?" con "Otro"** (pedido de la MSc, 26/11/2026; aprobado por el autor): al elegir "Otro" aparece un campo de texto obligatorio (3 a 60 caracteres) que se guarda en la columna nueva `trx_incidents.component_other` (DBML v4.2). Con cualquier otro componente se guarda vacío. La API muestra el componente como "Otro: Proyector" (`Incident.component_label`) en la lista, el detalle, el dashboard y el historial del equipo. Reportes sigue agrupando todo como "Otro". Se mantiene D-24 (descripción de al menos 20 caracteres). 1 prueba del backend y 2 del frontend | Con D-24, el componente solo podía deducirse de la descripción. En un campo propio queda limpio y se puede mostrar sin mezclarlo con el texto |
 
 ---
 

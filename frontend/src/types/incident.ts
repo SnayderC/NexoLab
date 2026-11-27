@@ -7,6 +7,8 @@ export type Incident = BaseRecord & {
   incident_number: string
   device_id: number
   component_id: number
+  // Solo con el componente "Otro".
+  component_other: string | null
   incident_status_id: number
   resolution_action_id: number | null
   reported_by_id: number

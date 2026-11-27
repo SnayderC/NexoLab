@@ -11,7 +11,6 @@ import AddTypeModal from '../components/AddTypeModal'
 import CatalogTypeCard from '../components/CatalogTypeCard'
 import { useCatalogTypes, useSaveCatalogSelection } from '../useCatalog'
 
-// Administración › Catálogo de equipos (Figma 5.9 a 5.14).
 function DeviceTypeCatalogPage() {
   const { showToast } = useToast()
   const { data: types, isPending, isError, refetch } = useCatalogTypes()
@@ -19,7 +18,7 @@ function DeviceTypeCatalogPage() {
   const [search, setSearch] = useState('')
   // Selección editada en pantalla; null = sin cambios respecto a lo guardado.
   const [draft, setDraft] = useState<Set<number> | null>(null)
-  // Tipo con equipos que se quiere desactivar (Figma 5.11).
+  // Tipo con equipos que se quiere desactivar.
   const [pendingOff, setPendingOff] = useState<CatalogType | null>(null)
   const [isConfirmingSave, setIsConfirmingSave] = useState(false)
   const [isAddOpen, setIsAddOpen] = useState(false)
@@ -40,7 +39,7 @@ function DeviceTypeCatalogPage() {
   function toggle(type: CatalogType) {
     const next = new Set(selection)
     if (next.has(type.id)) {
-      // Desactivar un tipo con equipos activos se confirma antes (Figma 5.11).
+      // Desactivar un tipo con equipos activos se confirma antes.
       if (type.active_device_count > 0 && saved.has(type.id) && !pendingOff) {
         setPendingOff(type)
         return
@@ -90,7 +89,7 @@ function DeviceTypeCatalogPage() {
         </div>
       ) : (
         <>
-          {/* Resumen: degradado normal; rojo si no queda ningún tipo activo (Figma 5.12). */}
+          {/* Rojo si no queda ningún tipo activo. */}
           <div
             className={`flex h-14 items-center gap-3 rounded-lg px-4 text-lg font-semibold ${
               hasNoneSelected
@@ -140,7 +139,6 @@ function DeviceTypeCatalogPage() {
         </>
       )}
 
-      {/* Barra de cambios sin guardar (Figma 5.10). */}
       {changeCount > 0 && (
         <div className="fixed right-0 bottom-0 left-0 z-10 xl:left-64 flex items-center justify-between border-t border-border-subtle bg-surface px-4 py-4 md:px-8">
           <p>{changeCount === 1 ? '1 cambio sin guardar' : `${changeCount} cambios sin guardar`}</p>
@@ -175,7 +173,7 @@ function DeviceTypeCatalogPage() {
         variant="danger"
       />
 
-      {/* RN-08: guardar recalcula el riesgo (Figma 5.13). */}
+      {/* RN-08 */}
       <ConfirmDialog
         open={isConfirmingSave}
         onClose={() => setIsConfirmingSave(false)}

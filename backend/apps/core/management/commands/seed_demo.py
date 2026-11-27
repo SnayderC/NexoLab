@@ -1,5 +1,5 @@
 """
-Carga los datos de demostración (D-42).
+Carga los datos de demostración.
 
 Uso:  python manage.py seed_demo            (solo si la base está vacía)
       python manage.py seed_demo --reset    (borra los datos de NexoLab y los vuelve a cargar)
@@ -31,7 +31,7 @@ from ._demo_history import LABORATORIES, TZ, build_history, build_inventory
 
 ROLES = [(1, 'TECHNICIAN', 'Técnico de soporte'), (2, 'ADMIN', 'Administrador')]
 
-# Tipos con los códigos del Figma 5.9, más AC y DOC (D-42). Los seleccionados son los que usa el Bloque H.
+# Los seleccionados son los que usa el Bloque H.
 DEVICE_TYPES = [
     ('PC', 'PC de escritorio', True), ('MON', 'Monitor', False), ('AIO', 'Todo en uno', True),
     ('UPS', 'UPS', True), ('TV', 'Televisor', True), ('LAP', 'Laptop', False),
@@ -50,7 +50,6 @@ DEVICE_TYPES = [
 
 DEVICE_STATUSES = [(1, 'ACTIVE', 'Activo', True), (2, 'RETIRED', 'Retirado', False)]
 
-# D-24: Software, Red / Internet y Otro, además de las piezas físicas.
 COMPONENTS = [
     (1, 'PC', 'PC'), (2, 'MONITOR', 'Monitor'), (3, 'KEYBOARD', 'Teclado'), (4, 'MOUSE', 'Mouse'),
     (5, 'UPS', 'UPS'), (6, 'SOFTWARE', 'Software'), (7, 'NETWORK', 'Red / Internet'), (8, 'OTHER', 'Otro'),
@@ -81,7 +80,7 @@ RESPONSIBLE_TECHNICIAN_ID = 2  # Carlos Mendoza
 # Fecha en que se registró el inventario en el sistema, antes del historial de incidencias.
 INVENTORY_DATE = datetime(2026, 4, 1, 8, 0, tzinfo=TZ)
 # Ejecuciones del modelo: la carga inicial antes de las incidencias y un cálculo al cierre de cada mes,
-# para que el historial de cada equipo muestre su evolución (D-42).
+# para que el historial de cada equipo muestre su evolución.
 INITIAL_LOAD_AT = datetime(2026, 5, 1, 7, 0, tzinfo=TZ)
 MONTHLY_RUNS = [datetime(2026, month, day, 19, 0, tzinfo=TZ)
                 for month, day in ((5, 31), (6, 30), (7, 31), (8, 31), (9, 30), (10, 31))]
@@ -123,7 +122,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(describe_run(run)))
 
     def _reset(self):
-        # De las tablas hijas a las padres, por las llaves foráneas. La bitácora (D-52) también se vacía.
+        # De las tablas hijas a las padres, por las llaves foráneas. La bitácora también se vacía.
         for model in (AuditLog, DeviceRiskResult, KmeansCentroid, KmeansRun, Incident, Device, Laboratory, User,
                       Role, DeviceType, DeviceStatus, Component, IncidentStatus, ResolutionAction, RiskLevel):
             model.objects.all().delete()

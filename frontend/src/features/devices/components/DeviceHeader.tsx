@@ -9,7 +9,6 @@ type DeviceHeaderProps = {
   onRegisterIncident?: () => void
 }
 
-// Encabezado del historial (Figma 4.0 "Activo" y 4.2 "Retirado").
 function DeviceHeader({ device, onRegisterIncident }: DeviceHeaderProps) {
   const isRetired = device.status === 'RETIRED'
 

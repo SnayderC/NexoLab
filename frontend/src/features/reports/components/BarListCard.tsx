@@ -11,7 +11,6 @@ type BarListCardProps = {
   rows: BarRow[]
 }
 
-// Tarjeta con barras horizontales: el largo de cada barra es proporcional al mayor valor.
 function BarListCard({ title, rows }: BarListCardProps) {
   const max = Math.max(...rows.map((row) => row.count), 0)
 

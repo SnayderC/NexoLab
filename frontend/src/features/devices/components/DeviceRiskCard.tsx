@@ -6,7 +6,6 @@ import { riskStyles } from './riskStyles'
 
 type DeviceRiskCardProps = {
   device: DeviceRiskItem
-  // "short" muestra "Alto" (dashboard); "long" muestra "Riesgo alto" (ficha del equipo).
   badgeFormat?: 'short' | 'long'
 }
 
@@ -19,7 +18,6 @@ function Stat({ label, value }: { label: string; value: string }) {
   )
 }
 
-// Tarjeta de un equipo dentro de su columna de riesgo. Lleva al historial del equipo.
 function DeviceRiskCard({ device, badgeFormat = 'short' }: DeviceRiskCardProps) {
   const level = device.risk_level
   const hasHistory = device.classification_method === 'KMEANS'

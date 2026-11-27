@@ -37,14 +37,15 @@ def eligible_devices():
 
 
 class IncidentCreateSerializer(serializers.ModelSerializer):
-    """Registrar una incidencia (Figma 3.3 a 3.5). El número y quien la registra los pone el backend."""
+    """El número y quien la registra los pone el backend (RN-14, RN-15)."""
 
     device_id = serializers.PrimaryKeyRelatedField(source='device', queryset=Device.objects.all())
     component_id = serializers.PrimaryKeyRelatedField(source='component', queryset=Component.objects.all())
+    component_other = serializers.CharField(allow_blank=True, allow_null=True, required=False, trim_whitespace=False)
 
     class Meta:
         model = Incident
-        fields = ['device_id', 'component_id', 'priority', 'opened_at', 'description']
+        fields = ['device_id', 'component_id', 'component_other', 'priority', 'opened_at', 'description']
 
     def validate_device_id(self, device):
         if not eligible_devices().filter(pk=device.pk).exists():
@@ -61,17 +62,26 @@ class IncidentCreateSerializer(serializers.ModelSerializer):
         return _not_future(value, 'La fecha de la falla no puede ser futura')  # RN-16
 
     def validate(self, attrs):
-        # RN-16: entre 10 y 500 caracteres; D-24: con "Otro", al menos 20 para explicar qué falló.
+        # RN-16; con "Otro", al menos 20 caracteres para explicar qué falló.
         minimum = 20 if attrs['component'].code == 'OTHER' else 10
         try:
             attrs['description'] = _check_length(attrs['description'], minimum, 500, 'La descripción')
         except serializers.ValidationError as error:
             raise serializers.ValidationError({'description': error.detail}) from error
+
+        # RN-16: con "Otro" hay que escribir qué componente es.
+        if attrs['component'].code == 'OTHER':
+            try:
+                attrs['component_other'] = _check_length(attrs.get('component_other') or '', 3, 60, 'El componente')
+            except serializers.ValidationError as error:
+                raise serializers.ValidationError({'component_other': error.detail}) from error
+        else:
+            attrs['component_other'] = None
         return attrs
 
 
 class IncidentCloseSerializer(serializers.Serializer):
-    """Cerrar una incidencia (Figma 3.6 a 3.8). RN-17."""
+    """RN-17."""
 
     resolution_action_id = serializers.PrimaryKeyRelatedField(queryset=ResolutionAction.objects.filter(is_active=True))
     diagnosis = serializers.CharField(trim_whitespace=False)
@@ -79,7 +89,7 @@ class IncidentCloseSerializer(serializers.Serializer):
     closed_at = serializers.DateTimeField()
 
     def validate_diagnosis(self, value):
-        # La columna sigue siendo `diagnosis`; en pantalla se llama "Solución aplicada" (D-44).
+        # En pantalla, `diagnosis` se llama "Solución aplicada".
         return _check_length(value, 10, 500, 'La solución aplicada')
 
     def validate_notes(self, value):

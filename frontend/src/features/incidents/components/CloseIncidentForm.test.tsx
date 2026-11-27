@@ -23,6 +23,7 @@ const incident: IncidentDetail = {
   id: 7,
   incident_number: 'INC-2026-0007',
   device_id: 5,
+  component_other: null,
   device_code: 'H101-PC-05',
   laboratory_code: 'H101',
   component_name: 'Monitor',

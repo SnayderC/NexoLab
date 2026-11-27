@@ -9,7 +9,7 @@ function elapsedMs(from: string, now: string): number {
   return Math.max(0, new Date(now).getTime() - new Date(from).getTime())
 }
 
-// Tiempo transcurrido corto, como en la tabla del dashboard: "hace 25 min", "hace 19 h", "hace 2 d".
+// "hace 25 min", "hace 19 h", "hace 2 d".
 export function formatElapsed(from: string, now: string): string {
   const elapsed = elapsedMs(from, now)
 
@@ -18,7 +18,6 @@ export function formatElapsed(from: string, now: string): string {
   return `hace ${Math.floor(elapsed / DAY_MS)} d`
 }
 
-// Tiempo transcurrido largo, como en la lista de incidencias:
 // "hace 0 min", "hace 2 h 15 min", "hace 19 h", "hace 1 día", "hace 4 días".
 export function formatElapsedLong(from: string, now: string): string {
   const elapsed = elapsedMs(from, now)
@@ -33,7 +32,6 @@ export function formatElapsedLong(from: string, now: string): string {
 }
 
 // Duración de la atención: "25 min", "1 h 05 min", "2 h 10 min", "1 día 0 h 25 min".
-// Con horas, los minutos van con dos dígitos, como en el Figma 4.0.
 export function formatDuration(totalMinutes: number): string {
   const days = Math.floor(totalMinutes / MINUTES_PER_DAY)
   const hours = Math.floor((totalMinutes % MINUTES_PER_DAY) / 60)
@@ -55,7 +53,7 @@ export function formatDays(days: number): string {
   return `${formatDecimal(days)} ${days === 1 ? 'día' : 'días'}`
 }
 
-// Promedio corto para las tarjetas de indicadores: "48 min", "3 h 20 min" o, desde un día, "1,5 días".
+// "48 min", "3 h 20 min" o, desde un día, "1,5 días".
 export function formatAverageDuration(totalMinutes: number): string {
   return totalMinutes >= MINUTES_PER_DAY
     ? `${formatDecimal(totalMinutes / MINUTES_PER_DAY)} días`

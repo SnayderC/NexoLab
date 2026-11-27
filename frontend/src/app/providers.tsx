@@ -13,7 +13,6 @@ const queryClient = new QueryClient({
   },
 })
 
-// Proveedores globales: consultas (TanStack Query), sesión y mensajes emergentes.
 function AppProviders({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>

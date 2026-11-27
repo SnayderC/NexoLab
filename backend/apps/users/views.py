@@ -33,14 +33,12 @@ SELF_DEACTIVATION = 'No puedes desactivar tu propia cuenta'
 
 
 def session_user_response(request):
-    """Usuario de la sesión más el modo técnico, que vive en la sesión y no en la tabla (D-45)."""
+    """El modo técnico vive en la sesión, no en la tabla."""
     return Response({**SessionUserSerializer(request.user).data, 'technician_mode': is_technician_mode(request)})
 
 
 @method_decorator(ensure_csrf_cookie, name='get')
 class CsrfView(APIView):
-    """GET auth/csrf: entrega la cookie csrftoken antes del login."""
-
     permission_classes = [AllowAny]
 
     def get(self, request):
@@ -49,8 +47,6 @@ class CsrfView(APIView):
 
 @method_decorator(csrf_protect, name='post')
 class LoginView(APIView):
-    """POST auth/login: inicia la sesión con correo y contraseña."""
-
     permission_classes = [AllowAny]
 
     def post(self, request):
@@ -98,23 +94,18 @@ class LoginView(APIView):
 
 
 class LogoutView(APIView):
-    """POST auth/logout: cierra la sesión."""
-
     def post(self, request):
         logout(request)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class MeView(APIView):
-    """GET auth/me: usuario de la sesión. 403 si no hay sesión."""
-
     def get(self, request):
         return session_user_response(request)
 
 
 class TechnicianModeView(APIView):
-    """POST auth/technician-mode: el administrador activa o desactiva el modo técnico (RN-24, D-45).
-    Cuerpo: {"enabled": true | false}."""
+    """RN-24. Cuerpo: {"enabled": true | false}."""
 
     permission_classes = [IsAdmin]
 
@@ -130,7 +121,7 @@ class TechnicianModeView(APIView):
 
 
 class ChangePasswordView(APIView):
-    """POST auth/change-password: Mi perfil › Cambiar contraseña (RN-04)."""
+    """RN-04."""
 
     def post(self, request):
         serializer = ChangePasswordSerializer(data=request.data, context={'request': request})
@@ -143,8 +134,7 @@ class ChangePasswordView(APIView):
 
 
 def users_with_workload():
-    """Usuarios con su rol, laboratorios activos a cargo y carga de trabajo:
-    incidencias registradas y cerradas, sin contar las anuladas (RN-22)."""
+    """Incidencias registradas y cerradas, sin contar las anuladas (RN-22)."""
     return (
         User.objects.select_related('role')
         .prefetch_related(
@@ -163,7 +153,7 @@ def user_response(user_id, response_status=status.HTTP_200_OK):
 
 
 class UserListView(APIView):
-    """GET users · POST users (solo administrador, RN-06)."""
+    """RN-06."""
 
     permission_classes = [IsAdmin]
 
@@ -181,7 +171,7 @@ class UserListView(APIView):
 
 
 class UserDetailView(APIView):
-    """PATCH users/{id} (administrador). La contraseña no se cambia aquí."""
+    """La contraseña no se cambia aquí."""
 
     permission_classes = [IsAdmin]
 
@@ -198,8 +188,6 @@ class UserDetailView(APIView):
 
 
 class UserActivationView(APIView):
-    """POST users/{id}/activate · POST users/{id}/deactivate (administrador)."""
-
     permission_classes = [IsAdmin]
     is_active = True
 
@@ -220,7 +208,7 @@ class UserActivationView(APIView):
 
 
 class ResetPasswordView(APIView):
-    """POST users/{id}/reset-password (administrador, RN-03). El usuario desactivado sigue sin poder entrar."""
+    """RN-03. El usuario desactivado sigue sin poder entrar."""
 
     permission_classes = [IsAdmin]
 

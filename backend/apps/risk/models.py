@@ -5,8 +5,6 @@ from apps.core.models import BaseModel
 
 
 class RiskLevel(BaseModel):
-    """cat_risk_levels: HIGH | MEDIUM | LOW."""
-
     code = models.CharField(max_length=10, unique=True)
     name = models.CharField(max_length=50)
     recommended_action = models.CharField(max_length=150, null=True, blank=True)
@@ -20,14 +18,13 @@ class RiskLevel(BaseModel):
 
 
 class KmeansRun(BaseModel):
-    """hst_kmeans_runs: bitácora de cada ejecución del modelo (trazabilidad y reproducibilidad)."""
+    """Cada ejecución del modelo, para trazabilidad y reproducibilidad."""
 
     class TriggerType(models.TextChoices):
         INITIAL_LOAD = 'INITIAL_LOAD'
         INCIDENT_CLOSED = 'INCIDENT_CLOSED'
         CATALOG_CHANGE = 'CATALOG_CHANGE'
         MANUAL = 'MANUAL'
-        # D-55: recálculo programado por Celery Beat y al registrar un equipo nuevo (RF11).
         SCHEDULED = 'SCHEDULED'
         DEVICE_CHANGE = 'DEVICE_CHANGE'
 
@@ -65,8 +62,6 @@ class KmeansRun(BaseModel):
 
 
 class KmeansCentroid(BaseModel):
-    """hst_kmeans_centroids: perfil promedio de cada grupo en una ejecución."""
-
     id = models.BigAutoField(primary_key=True)
     kmeans_run = models.ForeignKey(KmeansRun, on_delete=models.PROTECT, related_name='centroids')
     cluster_index = models.SmallIntegerField()
@@ -79,13 +74,13 @@ class KmeansCentroid(BaseModel):
     class Meta:
         db_table = 'hst_kmeans_centroids'
         constraints = [
-            # Nombre corto para cumplir el límite de 30 caracteres de la sección 7 (D-26).
+            # Nombre corto por el límite de 30 caracteres de los nombres de restricciones.
             models.UniqueConstraint(fields=['kmeans_run', 'cluster_index'], name='uq_hst_kmc_run_cluster'),
         ]
 
 
 class DeviceRiskResult(BaseModel):
-    """hst_device_risk_results: nivel de riesgo de cada equipo en cada ejecución (con historial)."""
+    """Nivel de riesgo de cada equipo en cada ejecución; is_current marca el vigente."""
 
     class ClassificationMethod(models.TextChoices):
         KMEANS = 'KMEANS'

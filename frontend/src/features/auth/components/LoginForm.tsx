@@ -16,7 +16,6 @@ const loginSchema = z.object({
 
 type LoginValues = z.infer<typeof loginSchema>
 
-// Mensajes de RN-01, RN-02 y RN-25 (sección 9).
 const authErrorMessages: Record<AuthErrorCode, string> = {
   INVALID_CREDENTIALS: 'Correo o contraseña incorrectos',
   ACCOUNT_DISABLED: 'Tu cuenta está desactivada. Contacta al administrador.',
@@ -32,7 +31,7 @@ function messageFor(error: AuthError) {
 
 type LoginFormProps = {
   onLogin: (email: string, password: string) => Promise<void>
-  // D-47: se llegó al login porque la sesión venció.
+  // Se llegó al login porque la sesión venció.
   sessionExpired?: boolean
 }
 
@@ -48,7 +47,6 @@ function LoginForm({ onLogin, sessionExpired = false }: LoginFormProps) {
     mode: 'onTouched',
     defaultValues: { email: '', password: '' },
   })
-  // El botón se habilita cuando ambos campos tienen algo escrito.
   const [email, password] = useWatch({ control, name: ['email', 'password'] })
 
   async function onSubmit(values: LoginValues) {

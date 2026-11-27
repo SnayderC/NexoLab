@@ -1,12 +1,10 @@
 """
-RN-25 (D-46): límite de intentos fallidos de inicio de sesión.
+RN-25: límite de intentos fallidos de inicio de sesión.
 
 Tras LOGIN_MAX_FAILED_ATTEMPTS intentos fallidos con el mismo correo desde la misma dirección, el login queda
 bloqueado LOGIN_LOCKOUT_MINUTES minutos, aunque la contraseña sea correcta. Así nadie puede probar contraseñas sin
 parar. Se cuenta por correo + dirección (y no solo por correo) para que un tercero no pueda bloquear la cuenta de
 otra persona desde otra computadora. El correo no tiene que existir: el bloqueo es igual para todos (RN-01).
-
-Usa la caché de Django; no necesita tablas ni dependencias nuevas.
 """
 
 import math

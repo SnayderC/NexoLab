@@ -3,6 +3,7 @@
 // Cambios v4 (retroalimentación de la docente): prefijos por tipo de tabla,
 // campos de control de registro en todas las tablas y nomenclatura explícita.
 // v4.1 (16/11/2026, aprobado por el autor, D-52): tabla hst_audit_logs, bitácora de cambios administrativos.
+// v4.2 (26/11/2026, aprobado por el autor, D-62): trx_incidents.component_other, qué componente es cuando se elige "Otro".
 // Importable en dbdiagram.io
 // =====================================================================
 
@@ -171,6 +172,7 @@ Table trx_incidents [headercolor: #0F766E] {
   incident_number varchar(20) [not null, unique, note: 'Número legible. Ej.: INC-2026-0001']
   device_id integer [not null, ref: > mst_devices.id]
   component_id integer [not null, ref: > cat_components.id]
+  component_other varchar(60) [note: 'Obligatorio solo si el componente es OTHER: qué componente es (v4.2, D-62)']
   incident_status_id integer [not null, ref: > cat_incident_statuses.id, note: 'Estado de negocio: abierta o cerrada']
   resolution_action_id integer [ref: > cat_resolution_actions.id, note: 'Vacío mientras la incidencia está abierta']
   reported_by_id integer [not null, ref: > mst_users.id, note: 'Quién la registró']

@@ -4,7 +4,6 @@ import type { RiskGroup } from '../api'
 import DeviceRiskCard from '../../devices/components/DeviceRiskCard'
 import { CARD_LIMIT, riskStyles } from '../../devices/components/riskStyles'
 
-// Columna de un nivel de riesgo: cabecera con el perfil del grupo y sus equipos.
 function RiskColumn({ group }: { group: RiskGroup }) {
   const [isExpanded, setIsExpanded] = useState(false)
   const level = group.risk_level.code

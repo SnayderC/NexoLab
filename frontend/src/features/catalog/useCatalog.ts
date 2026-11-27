@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { addCatalogType, getCatalogs, listCatalogTypes, saveCatalogSelection } from './api'
 
-// Catálogos pequeños (componentes, acciones, roles...). Cambian muy poco: se guardan en caché.
+// Cambian muy poco: se guardan en caché.
 export function useCatalogs() {
   return useQuery({ queryKey: ['catalogs'], queryFn: getCatalogs, staleTime: Infinity })
 }

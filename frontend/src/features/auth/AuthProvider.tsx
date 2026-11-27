@@ -19,7 +19,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setIsLoading(false))
   }, [])
 
-  // D-47: si cualquier petición recibe 401, la sesión venció. Se olvida al usuario y RequireAuth lleva al login,
+  // Si cualquier petición recibe 401, la sesión venció. Se olvida al usuario y RequireAuth lleva al login,
   // que recuerda la pantalla en la que estaba.
   useEffect(() => {
     // Solo lo llaman las rutas que no son de la sesión, así que siempre había un usuario dentro.

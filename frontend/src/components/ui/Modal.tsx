@@ -6,14 +6,12 @@ type ModalProps = {
   open: boolean
   onClose: () => void
   title: string
-  // md = 560 px (formularios cortos), lg = 800 px (como "Nuevo equipo").
   size?: 'md' | 'lg'
   footer?: ReactNode
   children: ReactNode
 }
 
 const sizeClasses = {
-  // D-51: en pantallas angostas, el ancho de la pantalla menos 2 rem.
   md: 'w-140 max-w-[calc(100vw-2rem)]',
   lg: 'w-200 max-w-[calc(100vw-2rem)]',
 }

@@ -6,7 +6,6 @@ export function useAuditLogs(filters: AuditLogFilters) {
     queryKey: ['audit-logs', filters],
     queryFn: () => listAuditLogs(filters),
     placeholderData: keepPreviousData,
-    // Siempre al día: cada cambio administrativo agrega una entrada.
     staleTime: 0,
   })
 }

@@ -22,7 +22,7 @@ const resetSchema = z
 
 type ResetValues = z.infer<typeof resetSchema>
 
-// Figma "5.18 Usuarios / Restablecer contraseña" (RN-03).
+// RN-03
 function ResetPasswordModal({ user, onClose }: { user: UserListItem; onClose: () => void }) {
   const { showToast } = useToast()
   const reset = useResetPassword()

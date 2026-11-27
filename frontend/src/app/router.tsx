@@ -16,7 +16,6 @@ import ProfilePage from '../features/profile/pages/ProfilePage'
 import ReportsPage from '../features/reports/pages/ReportsPage'
 import UserListPage from '../features/users/pages/UserListPage'
 
-// Rutas de la sección 12 de docs/CONTEXTO_DESARROLLO.md.
 // `handle.title` es el título que muestra la barra superior.
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },

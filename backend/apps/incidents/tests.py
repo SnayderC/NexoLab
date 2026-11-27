@@ -1,4 +1,4 @@
-"""Pruebas de incidencias (RN-13 a RN-22, D-24) y del catálogo de tipos (RN-07 a RN-09). Ejecutar: python manage.py test"""
+"""Pruebas de incidencias y del catálogo de tipos."""
 
 from datetime import timedelta
 
@@ -91,10 +91,34 @@ class RegisterTests(IncidentTestCase):
         self.assertIn('opened_at', self.register(opened_at=future).data)
 
     def test_d24_otro_pide_20_caracteres(self):
-        response = self.register(component_id=self.other.id, description='Falla del sistema.')
+        response = self.register(component_id=self.other.id, component_other='Proyector',
+                                 description='Falla del sistema.')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        response = self.register(component_id=self.other.id, description='El sistema operativo no inicia.')
+        response = self.register(component_id=self.other.id, component_other='Proyector',
+                                 description='El proyector no enciende y parpadea.')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+
+    def test_d62_otro_pide_escribir_el_componente(self):
+        description = 'No enciende, la luz parpadea en rojo.'
+        # Sin escribirlo, o con menos de 3 caracteres, se rechaza.
+        for value in (None, '', '  ', 'ab', 'x' * 61):
+            response = self.register(component_id=self.other.id, component_other=value, description=description)
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST, value)
+            self.assertIn('component_other', response.data)
+
+        response = self.register(component_id=self.other.id, component_other='  Proyector ', description=description)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data['component_other'], 'Proyector')
+        self.assertEqual(response.data['component_name'], 'Otro: Proyector')
+        # La lista y el historial del equipo muestran el mismo nombre.
+        listed = self.client.get(reverse('incident-list'), {'status': 'ALL'}).data['items'][0]
+        self.assertEqual(listed['component_name'], 'Otro: Proyector')
+
+        # Con un componente del catálogo, lo escrito no se guarda.
+        response = self.register(component_other='Proyector')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertIsNone(response.data['component_other'])
+        self.assertEqual(response.data['component_name'], 'PC')
 
     def test_equipos_elegibles_para_el_formulario(self):
         response = self.client.get(reverse('device-eligible'), {'laboratory_id': self.lab.id})
@@ -104,7 +128,7 @@ class RegisterTests(IncidentTestCase):
 
 
 class TechnicianModeTests(IncidentTestCase):
-    """RN-24 (D-45): el administrador registra y cierra incidencias solo en modo técnico."""
+    """RN-24: el administrador registra y cierra incidencias solo en modo técnico."""
 
     def set_mode(self, enabled):
         return self.client.post(reverse('auth-technician-mode'), {'enabled': enabled}, format='json')
@@ -322,7 +346,7 @@ class CatalogTests(IncidentTestCase):
 
 
 class ReportTests(IncidentTestCase):
-    """Pantalla Reportes (D-40): conteos del periodo, sin las anuladas."""
+    """Reportes: conteos del periodo, sin las anuladas."""
 
     def create(self, days_ago, **fields):
         opened = timezone.now() - timedelta(days=days_ago)

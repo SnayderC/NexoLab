@@ -5,8 +5,6 @@ from apps.core.models import BaseModel
 
 
 class Role(BaseModel):
-    """cat_roles: TECHNICIAN | ADMIN."""
-
     TECHNICIAN = 'TECHNICIAN'
     ADMIN = 'ADMIN'
 
@@ -29,8 +27,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser):
-    """mst_users. No hereda de BaseModel porque usa la base de usuario de Django;
-    declara los mismos campos de control a mano (sección 7)."""
+    """No hereda de BaseModel porque usa la base de usuario de Django; declara los campos de control a mano."""
 
     role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name='users')
     first_name = models.CharField(max_length=100)

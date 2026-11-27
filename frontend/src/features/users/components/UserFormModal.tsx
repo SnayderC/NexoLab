@@ -28,8 +28,7 @@ function buildSchema(isNew: boolean) {
 
 type UserFormValues = z.infer<ReturnType<typeof buildSchema>>
 
-// Figma 5.16 "Nuevo usuario" y 5.17 "Correo duplicado". Sirve también para editar (sin contraseña).
-// Espera los roles de la API antes de armar el formulario.
+// Sirve también para editar (sin contraseña).
 function UserFormModal(props: { user: UserListItem | null; onClose: () => void }) {
   const roles = useCatalogs().data?.roles
   return roles ? <UserForm {...props} roles={roles.filter((role) => role.is_active)} /> : null
@@ -37,7 +36,7 @@ function UserFormModal(props: { user: UserListItem | null; onClose: () => void }
 
 function UserForm({ user, onClose, roles }: { user: UserListItem | null; onClose: () => void; roles: Role[] }) {
   const roleOptions = roles.map((role) => ({ value: String(role.id), label: role.name }))
-  // Un usuario nuevo es técnico por defecto (Figma 5.16).
+  // Un usuario nuevo es técnico por defecto.
   const defaultRole = String(roles.find((role) => role.code === 'TECHNICIAN')?.id ?? '')
   const { showToast } = useToast()
   const save = useSaveUser()

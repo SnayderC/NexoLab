@@ -1,4 +1,4 @@
-"""Pruebas de la API de laboratorios y equipos (Figma 04 y 05, RN-06, RN-07, RN-10 a RN-12). Ejecutar: python manage.py test"""
+"""Pruebas de la API de laboratorios y equipos."""
 
 from datetime import timedelta
 from unittest.mock import patch
@@ -71,7 +71,7 @@ class LaboratoryListTests(LaboratoryTestCase):
         self.assertEqual(response.data[1]['device_counts'], [])
 
     def test_sin_sesion_responde_401(self):
-        # D-47: sin sesión es 401; 403 queda para "sin permiso" (RN-06).
+        # Sin sesión es 401; 403 queda para "sin permiso" (RN-06).
         self.assertEqual(self.client.get(reverse('laboratory-list')).status_code, status.HTTP_401_UNAUTHORIZED)
 
 
@@ -158,7 +158,7 @@ class LaboratoryActivationTests(LaboratoryTestCase):
 
 @override_settings(RISK_MIN_OWN_HISTORY_DEVICES=3)
 class DeviceTests(LaboratoryTestCase):
-    """Equipos (Figma 04 y 5.4 a 5.8): lista con riesgo, alta, edición, retiro e historial."""
+    """Equipos: lista con riesgo, alta, edición, retiro e historial."""
 
     @classmethod
     def setUpTestData(cls):
@@ -294,7 +294,7 @@ class DeviceTests(LaboratoryTestCase):
 
 
 class DeviceVoidTests(LaboratoryTestCase):
-    """RN-26 (D-56): anular un equipo registrado por error."""
+    """RN-26: anular un equipo registrado por error."""
 
     def setUp(self):
         self.client.force_login(self.admin)

@@ -5,7 +5,7 @@ from apps.core.models import BaseModel
 
 
 class DeviceType(BaseModel):
-    """cat_device_types: catálogo ampliable. Solo los seleccionados entran a formularios y riesgo (RN-07)."""
+    """Solo los seleccionados entran a formularios y riesgo (RN-07)."""
 
     code = models.CharField(max_length=10, unique=True)
     name = models.CharField(max_length=80)
@@ -19,8 +19,6 @@ class DeviceType(BaseModel):
 
 
 class DeviceStatus(BaseModel):
-    """cat_device_statuses: ACTIVE | RETIRED."""
-
     ACTIVE = 'ACTIVE'
     RETIRED = 'RETIRED'
 
@@ -36,8 +34,6 @@ class DeviceStatus(BaseModel):
 
 
 class Laboratory(BaseModel):
-    """mst_laboratories."""
-
     code = models.CharField(max_length=10, unique=True)
     name = models.CharField(max_length=100)
     location = models.CharField(max_length=150, null=True, blank=True)
@@ -58,7 +54,7 @@ class Laboratory(BaseModel):
 
 
 class Device(BaseModel):
-    """mst_devices. El riesgo se guarda en hst_device_risk_results."""
+    """El riesgo se guarda en hst_device_risk_results."""
 
     code = models.CharField(max_length=30, unique=True, help_text='Ej.: H103-PC-03')
     laboratory = models.ForeignKey(Laboratory, on_delete=models.PROTECT, related_name='devices')

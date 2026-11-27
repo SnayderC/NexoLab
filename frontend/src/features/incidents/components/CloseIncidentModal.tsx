@@ -30,7 +30,7 @@ function CloseIncidentModal({ incidentNumber, onClose }: CloseIncidentModalProps
     closeIncident.mutate(
       { incidentNumber, input },
       {
-        // El backend recalcula el riesgo al cerrar (INCIDENT_CLOSED) y, con RN-19, retira el equipo.
+        // RN-19: el backend puede haber retirado el equipo.
         onSuccess: ({ retired_device_code }) => {
           onClose()
           showToast({

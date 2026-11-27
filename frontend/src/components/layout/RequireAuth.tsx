@@ -3,7 +3,6 @@ import { Navigate, useLocation } from 'react-router'
 import { useAuth } from '../../features/auth/useAuth'
 import PageLoader from '../ui/PageLoader'
 
-// Sin sesión, lleva al login y recuerda a dónde quería ir el usuario.
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, isLoading } = useAuth()
   const location = useLocation()

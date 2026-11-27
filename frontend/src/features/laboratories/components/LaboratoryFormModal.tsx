@@ -42,8 +42,6 @@ type LaboratoryFormModalProps = {
   onClose: () => void
 }
 
-// Modal del Figma "5.1 Nuevo laboratorio" y "5.2 Código duplicado". Sirve también para editar.
-// Espera la lista de técnicos de la API antes de armar el formulario.
 function LaboratoryFormModal(props: LaboratoryFormModalProps) {
   const technicians = useResponsibleOptions().data
   return technicians ? <LaboratoryForm {...props} technicians={technicians} /> : null
@@ -59,7 +57,7 @@ function LaboratoryForm({
     { value: NO_RESPONSIBLE, label: 'Sin responsable' },
     ...technicians.map((tech) => ({ value: String(tech.id), label: tech.name })),
   ]
-  // Un laboratorio nuevo propone al primer técnico disponible (Figma 5.1).
+  // Un laboratorio nuevo propone al primer técnico disponible.
   const defaultResponsible = technicians[0] ? String(technicians[0].id) : NO_RESPONSIBLE
   const { showToast } = useToast()
   const save = useSaveLaboratory()

@@ -1,4 +1,4 @@
-"""Pruebas del modelo de riesgo K-Means (sección 10, RN-23). Ejecutar: python manage.py test"""
+"""Pruebas del modelo de riesgo K-Means."""
 
 from datetime import timedelta
 from unittest.mock import patch
@@ -198,7 +198,7 @@ class KaggleModelRunTests(RiskDataMixin, TestCase):
         self.assertGreater(source['training_device_count'], 100)
         self.assertGreater(initial.silhouette_score, 0)
 
-        # Con menos equipos con historial que el mínimo (30 por defecto), se clasifica con el modelo de Kaggle (D-33).
+        # Con menos equipos con historial que el mínimo (30 por defecto), se clasifica con el modelo de Kaggle.
         manual = calculate_risk(Trigger.MANUAL)
         self.assertEqual(manual.parameters['source'], {
             'type': 'KAGGLE_MODEL', 'model_run_id': initial.id, 'metrics_scope': 'ASSIGNMENT',
@@ -259,7 +259,7 @@ class DashboardSummaryTests(RiskDataMixin, APITestCase):
 
 @override_settings(RISK_MIN_OWN_HISTORY_DEVICES=3)
 class CeleryTaskTests(RiskDataMixin, TestCase):
-    """D-55: K-Means en segundo plano con Celery y recálculo programado (RF11, RNF07)."""
+    """K-Means en segundo plano con Celery y recálculo programado."""
 
     def test_d55_la_tarea_programada_registra_una_ejecucion_scheduled(self):
         run_id = recalculate_risk_task(trigger_type=Trigger.SCHEDULED)
@@ -298,7 +298,7 @@ class CeleryTaskTests(RiskDataMixin, TestCase):
 
 
 class KAnalysisTests(SimpleTestCase):
-    """D-57: el análisis del codo encuentra k cuando los grupos son claros."""
+    """El análisis del codo encuentra k cuando los grupos son claros."""
 
     def test_d57_con_tres_grupos_claros_el_codo_y_la_silueta_eligen_tres(self):
         from .management.commands.analizar_k import elbow, evaluate

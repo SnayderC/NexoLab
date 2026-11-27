@@ -16,7 +16,6 @@ import { useSetUserActive, useUsers } from '../useUsers'
 
 type FormState = { open: false } | { open: true; user: UserListItem | null }
 
-// Administración › Usuarios (Figma 5.15 a 5.18).
 function UserListPage() {
   const { showToast } = useToast()
   const { user: currentUser } = useCurrentUser()

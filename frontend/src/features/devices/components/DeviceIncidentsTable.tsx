@@ -13,7 +13,6 @@ type DeviceIncidentsTableProps = {
   footer: ReactNode
 }
 
-// Tabla "Incidencias del equipo" (Figma 4.0). Anchos del Figma más el relleno de la celda.
 function DeviceIncidentsTable({ incidents, now, emptyState, footer }: DeviceIncidentsTableProps) {
   const columns: TableColumn<DeviceIncidentItem>[] = [
     { key: 'number', header: 'N.º', className: 'w-34 whitespace-nowrap', render: (i) => i.incident_number },

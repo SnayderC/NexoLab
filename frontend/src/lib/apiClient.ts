@@ -1,7 +1,5 @@
-// Cliente de la API de NexoLab (/api/v1, sección 13).
-// Usa la sesión de Django. D-59: la llave de la sesión viaja en la cabecera X-Session-Key y se guarda en
-// sessionStorage, que es propio de cada pestaña; así cada pestaña puede tener su propio usuario. En las peticiones
-// que modifican datos, se agrega el token CSRF que Django dejó en la cookie "csrftoken".
+// La llave de la sesión viaja en la cabecera X-Session-Key y se guarda en sessionStorage, que es propio de cada
+// pestaña; así cada pestaña puede tener su propio usuario. Las peticiones que modifican datos llevan el token CSRF.
 
 const API_BASE = '/api/v1'
 
@@ -17,7 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-// D-47: el backend responde 401 cuando la sesión ya no existe (venció o se cerró). AuthProvider registra aquí qué
+// El backend responde 401 cuando la sesión ya no existe (venció o se cerró). AuthProvider registra aquí qué
 // hacer: olvidar al usuario y llevarlo al login. Las rutas de la propia sesión no cuentan como "venció".
 let sessionExpiredHandler: (() => void) | null = null
 const SESSION_PATHS = ['/auth/me', '/auth/login', '/auth/logout']

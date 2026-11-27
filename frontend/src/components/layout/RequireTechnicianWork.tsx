@@ -2,8 +2,7 @@ import { Outlet } from 'react-router'
 import { useCurrentUser } from '../../features/auth/useCurrentUser'
 import AccessDeniedPage from '../../features/auth/pages/AccessDeniedPage'
 
-// RN-24 (D-45): registrar incidencias es trabajo del técnico. El administrador debe activar el modo técnico.
-// Solo oculta la interfaz: el backend responde 403 de todas formas.
+// RN-24. Solo oculta la interfaz: el backend responde 403 de todas formas.
 function RequireTechnicianWork() {
   const { canOperateIncidents } = useCurrentUser()
 

@@ -29,12 +29,10 @@ DEBUG = env('DEBUG')
 ALLOWED_HOSTS = env('ALLOWED_HOSTS')
 
 INSTALLED_APPS = [
-    # Django: solo lo necesario para usuarios, sesiones y la API (sin el panel de administración).
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'rest_framework',
-    # Aplicaciones de NexoLab (sección 6).
     'apps.core',
     'apps.users',
     'apps.infrastructure',
@@ -44,7 +42,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    # D-59: sesión de Django con la llave en la cabecera X-Session-Key (una sesión por pestaña).
+    # Llave de la sesión en la cabecera X-Session-Key: una sesión por pestaña.
     'apps.users.middleware.TabSessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -71,10 +69,9 @@ DATABASES = {'default': env.db('DATABASE_URL')}
 # Llaves primarias integer por defecto, como en el DBML; las tablas bigint lo declaran en su modelo.
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
-# mst_users reemplaza al usuario de Django (login por correo).
 AUTH_USER_MODEL = 'users.User'
 
-# RN-04: los 4 validadores de contraseña de Django.
+# RN-04
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', 'OPTIONS': {'min_length': 8}},
@@ -90,9 +87,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Sesión de Django con protección CSRF (decisión D-25). Desde D-59 la llave de la sesión no viaja en una cookie sino
-# en la cabecera X-Session-Key (apps/users/middleware.py), para que cada pestaña tenga su propia sesión.
-# SESSION_COOKIE_AGE sigue fijando la duración de la sesión en el servidor.
+# La llave de la sesión viaja en X-Session-Key (apps/users/middleware.py); SESSION_COOKIE_AGE fija su duración.
 # El frontend llega por el proxy de Vite, así que la cookie CSRF es del mismo origen.
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
@@ -104,7 +99,7 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
 REST_FRAMEWORK = {
-    # Sesión de Django; sin sesión la API responde 401 para que el frontend lleve al login (D-47).
+    # Sin sesión la API responde 401 para que el frontend lleve al login.
     'DEFAULT_AUTHENTICATION_CLASSES': ['apps.users.authentication.SessionAuthentication'],
     # Toda la API requiere sesión, salvo lo que se declare público (login, csrf).
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
@@ -113,15 +108,14 @@ REST_FRAMEWORK = {
     'UNAUTHENTICATED_USER': None,
 }
 
-# K-Means (sección 10, D-33): equipos con historial propio necesarios para dejar de usar el modelo de Kaggle.
+# Equipos con historial propio necesarios para dejar de usar el modelo de Kaggle.
 # Se ajusta por instalación en .env según el tamaño de los laboratorios.
 RISK_MIN_OWN_HISTORY_DEVICES = env('RISK_MIN_OWN_HISTORY_DEVICES')
 
-# RN-25 (D-46): intentos fallidos de login antes de bloquear, y minutos de bloqueo.
+# RN-25
 LOGIN_MAX_FAILED_ATTEMPTS = env('LOGIN_MAX_FAILED_ATTEMPTS')
 LOGIN_LOCKOUT_MINUTES = env('LOGIN_LOCKOUT_MINUTES')
 
-# ---------- Celery y Redis (D-55): K-Means en segundo plano y recálculo programado ----------
 # REDIS_URL lo define Docker Compose (redis://redis:6379/0). Sin él, o al correr las pruebas, las tareas se ejecutan
 # en el mismo proceso (modo "eager"): todo funciona igual, solo que no en segundo plano.
 TESTING = len(sys.argv) > 1 and sys.argv[1] == 'test'
@@ -135,7 +129,7 @@ CELERY_TASK_PUBLISH_RETRY = False
 CELERY_BROKER_CONNECTION_TIMEOUT = 1
 CELERY_BROKER_TRANSPORT_OPTIONS = {'socket_connect_timeout': 1, 'socket_timeout': 2}
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
-# RF11: recálculo programado cada RISK_RECALC_MINUTES minutos (15 por defecto). Actualiza, por ejemplo, los
+# Recálculo programado cada RISK_RECALC_MINUTES minutos (15 por defecto). Actualiza, por ejemplo, los
 # "días desde la última falla" aunque nadie registre nada.
 RISK_RECALC_MINUTES = env('RISK_RECALC_MINUTES')
 CELERY_BEAT_SCHEDULE = {

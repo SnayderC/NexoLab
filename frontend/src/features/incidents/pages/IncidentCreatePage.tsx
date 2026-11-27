@@ -29,7 +29,7 @@ function IncidentCreatePage() {
     createIncident.mutate(input, {
       onSuccess: (incidentNumber) => {
         showToast({ message: `Incidencia ${incidentNumber} registrada` })
-        // La lista resalta la nueva incidencia (Figma 3.7).
+        // La lista resalta la nueva incidencia.
         navigate('/incidencias', { state: { highlight: incidentNumber } })
       },
       onError: (error) =>

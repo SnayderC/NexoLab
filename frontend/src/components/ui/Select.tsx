@@ -15,13 +15,12 @@ type SelectProps = {
   placeholder?: string
   disabled?: boolean
   invalid?: boolean
-  // Texto gris antes del valor, como en los filtros: "Laboratorio: Todos".
   valuePrefix?: string
   'aria-label'?: string
   'aria-describedby'?: string
 }
 
-// Lista desplegable propia (el <select> del navegador no permite el estilo del Figma).
+// Lista desplegable propia porque el <select> del navegador no permite este estilo.
 // Teclado: flechas para moverse, Enter o espacio para elegir, Escape para cerrar.
 function Select({
   id,

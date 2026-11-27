@@ -1,8 +1,5 @@
 """
-Cálculo del riesgo de los equipos (sección 10). Lo usan el comando recalculate_risk, seed_demo
-y POST risk/recalculate.
-
-Qué modelo se usa en cada ejecución (D-33):
+Qué modelo se usa en cada ejecución:
 - INITIAL_LOAD: se entrena con el dataset de Kaggle y con él se clasifican los equipos del Bloque H.
 - Resto de ejecuciones: si al menos RISK_MIN_OWN_HISTORY_DEVICES equipos (30 por defecto, configurable por
   instalación) tienen historial propio, se entrena con ese historial; si no, se clasifica con el modelo de la
@@ -28,7 +25,7 @@ from .models import DeviceRiskResult, KmeansCentroid, KmeansRun, RiskLevel
 Trigger = KmeansRun.TriggerType
 
 # Candado de PostgreSQL: dos cálculos nunca se cruzan (por ejemplo, el programado de Celery y el botón
-# "Recalcular ahora" al mismo tiempo). El segundo espera a que termine el primero (D-55).
+# "Recalcular ahora" al mismo tiempo). El segundo espera a que termine el primero.
 RISK_LOCK_ID = 7_300_001
 
 
@@ -42,7 +39,7 @@ def _decimal(value, places):
 
 def eligible_devices(as_of=None):
     """Paso 1: equipos vigentes, con un estado que entra al cálculo y de un tipo seleccionado (RN-07, RN-12).
-    Con as_of (historial de demostración, D-42) cuenta como vigente el que todavía no se retiraba en esa fecha."""
+    Con as_of (historial de demostración) cuenta como vigente el que todavía no se retiraba en esa fecha."""
     devices = Device.objects.filter(is_active=True, device_type__is_selected=True)
     if as_of is None:
         devices = devices.filter(device_status__is_included_in_kmeans=True)
@@ -98,7 +95,7 @@ def _build_model(trigger_type, own_rows):
 
 def calculate_risk(trigger_type, triggered_by=None, incident=None, as_of=None) -> KmeansRun:
     """Ejecuta el cálculo completo y guarda la ejecución, sus centroides y un resultado por equipo.
-    as_of calcula como si fuera esa fecha pasada; solo lo usa seed_demo para armar la evolución mensual (D-42)."""
+    as_of calcula como si fuera esa fecha pasada; solo lo usa seed_demo para armar la evolución mensual."""
     started = time.monotonic()
     now = as_of or timezone.now()
     run = KmeansRun.objects.create(

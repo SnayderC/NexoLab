@@ -18,8 +18,10 @@ import type { CreateIncidentInput, EligibleDevice } from '../api'
 import { useEligibleDevices } from '../useDeviceInfo'
 
 const MAX_DESCRIPTION_LENGTH = 500
-// Si el componente es "Otro", la descripción debe explicar mejor qué falló (D-24).
+// Con "Otro", la descripción debe explicar mejor qué falló y hay que escribir qué componente es (RN-16).
 const MIN_OTHER_DESCRIPTION_LENGTH = 20
+const MIN_OTHER_COMPONENT_LENGTH = 3
+const MAX_OTHER_COMPONENT_LENGTH = 60
 
 const priorityOptions: { value: Priority; label: string }[] = [
   { value: 'HIGH', label: 'Alta' },
@@ -34,6 +36,7 @@ const buildIncidentSchema = (otherComponentId: string) =>
   laboratory_id: z.string().min(1, 'Selecciona un laboratorio'),
   device_id: z.string().min(1, 'Selecciona un equipo'),
   component_id: z.string().min(1, 'Selecciona el componente afectado'),
+  component_other: z.string().trim().max(MAX_OTHER_COMPONENT_LENGTH),
   priority: z.enum(['HIGH', 'MEDIUM', 'LOW'], { error: 'Selecciona la prioridad' }),
   opened_at: z
     .string()
@@ -57,11 +60,16 @@ const buildIncidentSchema = (otherComponentId: string) =>
       message: `Si el componente es "Otro", describe la falla con al menos ${MIN_OTHER_DESCRIPTION_LENGTH} caracteres`,
     },
   )
+  .refine(
+    (values) =>
+      values.component_id !== otherComponentId ||
+      values.component_other.trim().length >= MIN_OTHER_COMPONENT_LENGTH,
+    { path: ['component_other'], message: 'Escribe qué componente está afectado' },
+  )
 
 type IncidentFormValues = z.input<ReturnType<typeof buildIncidentSchema>>
 
 type IncidentFormProps = {
-  // Equipo ya elegido al venir desde el historial del equipo.
   initialDevice: EligibleDevice | null
   reportedByName: string
   isSubmitting: boolean
@@ -70,8 +78,6 @@ type IncidentFormProps = {
   onCancel: () => void
 }
 
-// Formulario del Figma "3.4 Registrar / Vacío" a "3.6 Registrar / Errores de validación".
-// Espera los laboratorios y los componentes de la API antes de armar el formulario.
 function IncidentForm(props: IncidentFormProps) {
   const { options, isPending } = useDeviceOptions()
   const catalogs = useCatalogs()
@@ -92,7 +98,6 @@ function RegistrationForm({
 }: IncidentFormProps & { laboratories: LaboratoryOption[]; components: AffectedComponent[] }) {
   const laboratoryOptions = laboratories.map((lab) => ({ value: String(lab.id), label: lab.code }))
   const componentOptions = components.map((c) => ({ value: String(c.id), label: c.name }))
-  // Si el componente es "Otro", la descripción pide más detalle (D-24).
   const otherComponentId = String(components.find((c) => c.code === 'OTHER')?.id ?? '')
   const incidentSchema = useMemo(() => buildIncidentSchema(otherComponentId), [otherComponentId])
   const {
@@ -107,12 +112,17 @@ function RegistrationForm({
       laboratory_id: initialDevice ? String(initialDevice.laboratory_id) : '',
       device_id: initialDevice ? String(initialDevice.id) : '',
       component_id: '',
+      component_other: '',
       priority: undefined,
       opened_at: toDateTimeInputValue(new Date().toISOString()),
       description: '',
     },
   })
-  const [laboratoryId, description] = useWatch({ control, name: ['laboratory_id', 'description'] })
+  const [laboratoryId, componentId, description] = useWatch({
+    control,
+    name: ['laboratory_id', 'component_id', 'description'],
+  })
+  const isOtherComponent = componentId !== '' && componentId === otherComponentId
 
   // RN-13: solo los equipos del laboratorio que admiten incidencias.
   const eligibleDevices = useEligibleDevices(laboratoryId ? Number(laboratoryId) : null).data ?? []
@@ -122,6 +132,7 @@ function RegistrationForm({
     onSubmit({
       device_id: Number(values.device_id),
       component_id: Number(values.component_id),
+      component_other: isOtherComponent ? values.component_other.trim() : null,
       priority: values.priority as Priority,
       opened_at: fromDateTimeInputValue(values.opened_at),
       description: values.description.trim(),
@@ -190,13 +201,31 @@ function RegistrationForm({
               columns={4}
               options={componentOptions}
               value={field.value || null}
-              onChange={field.onChange}
+              onChange={(value) => {
+                field.onChange(value)
+                // Lo escrito para "Otro" no aplica a otro componente.
+                if (value !== otherComponentId) setValue('component_other', '')
+              }}
               aria-labelledby="incident-component-label"
               aria-describedby="incident-component-help"
             />
           )}
         />
       </FormField>
+
+      {isOtherComponent && (
+        <FormField id="incident-component-other" label="¿Qué componente?" error={errors.component_other?.message}>
+          <Input
+            id="incident-component-other"
+            maxLength={MAX_OTHER_COMPONENT_LENGTH}
+            placeholder="Ej.: Proyector, cámara web, parlantes"
+            autoFocus
+            invalid={Boolean(errors.component_other)}
+            aria-describedby="incident-component-other-help"
+            {...register('component_other')}
+          />
+        </FormField>
+      )}
 
       <FormField id="incident-priority" label="Prioridad" error={errors.priority?.message}>
         <Controller

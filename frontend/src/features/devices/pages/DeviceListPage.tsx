@@ -20,17 +20,14 @@ const initialFilters: DeviceListFilters = {
   page: 1,
 }
 
-// Modal de formulario: cerrado, nuevo (null) o editando un equipo.
 type FormState = { open: false } | { open: true; device: DeviceListItem | null }
 
-// Administración › Equipos (Figma 5.4 a 5.8).
 function DeviceListPage() {
   const [filters, setFilters] = useState(initialFilters)
   const [form, setForm] = useState<FormState>({ open: false })
   const { data, isPending, isError, refetch } = useDeviceList(filters)
 
   function updateFilters(changes: Partial<DeviceListFilters>) {
-    // Cualquier cambio de filtro vuelve a la primera página.
     setFilters((current) => ({ ...current, page: 1, ...changes }))
   }
 

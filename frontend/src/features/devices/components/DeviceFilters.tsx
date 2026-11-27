@@ -27,7 +27,6 @@ const riskOptions: SelectOption[] = [
 const toValue = (id: number | null) => (id === null ? ALL : String(id))
 const toId = (value: string) => (value === ALL ? null : Number(value))
 
-// Barra de filtros del Figma 5.4.
 function DeviceFilters({ filters, onChange }: DeviceFiltersProps) {
   const { options } = useDeviceOptions()
   const laboratoryOptions: SelectOption[] = [

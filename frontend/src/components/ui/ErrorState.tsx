@@ -7,7 +7,6 @@ type ErrorStateProps = {
   onRetry: () => void
 }
 
-// Pantalla de error con botón "Reintentar" (sección 11). Sigue el estilo de EmptyState.
 function ErrorState({
   title = 'No se pudo cargar la información',
   description = 'Revisa tu conexión e inténtalo de nuevo.',

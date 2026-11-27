@@ -8,9 +8,7 @@ import type {
   Role,
 } from '../../types/catalog'
 
-// Usa la API real: GET catalogs, GET/POST device-types y PUT device-types/selection (sección 13).
 
-// ---------- Catálogos pequeños (formularios y filtros de varios módulos) ----------
 
 export type Catalogs = {
   roles: Role[]
@@ -25,7 +23,6 @@ export function getCatalogs(): Promise<Catalogs> {
   return apiRequest<Catalogs>('/catalogs')
 }
 
-// ---------- Catálogo de tipos de equipo (Figma 5.9 y 5.10) ----------
 
 export type CatalogType = {
   id: number
@@ -53,8 +50,7 @@ export async function listCatalogTypes(): Promise<CatalogType[]> {
     .sort((a, b) => a.name.localeCompare(b.name, 'es'))
 }
 
-// RN-07: debe quedar al menos un tipo seleccionado. RN-08: al guardar, el backend recalcula
-// el riesgo (disparador CATALOG_CHANGE). Devuelve el error del cálculo, si lo hubo.
+// RN-07 y RN-08. Devuelve el error del cálculo del riesgo, si lo hubo.
 export async function saveCatalogSelection(selectedIds: number[]): Promise<{ risk_error: string | null }> {
   try {
     return await apiRequest('/device-types/selection', { method: 'PUT', body: { selected_ids: selectedIds } })
@@ -64,7 +60,7 @@ export async function saveCatalogSelection(selectedIds: number[]): Promise<{ ris
   }
 }
 
-// RN-09: un tipo nuevo se agrega sin seleccionar. D-37: su código tiene de 2 a 5 letras.
+// RN-09
 export async function addCatalogType(input: { code: string; name: string }): Promise<void> {
   try {
     await apiRequest('/device-types', { method: 'POST', body: input })

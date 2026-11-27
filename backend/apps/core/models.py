@@ -3,7 +3,7 @@ from django.db import models
 
 
 class BaseModel(models.Model):
-    """Campos de control de todas las tablas (sección 7): estado del registro y fechas."""
+    """Campos de control de todas las tablas: estado del registro y fechas."""
 
     is_active = models.BooleanField(default=True, help_text='Estado del registro. false = anulado.')
     created_at = models.DateTimeField(auto_now_add=True)
@@ -14,8 +14,7 @@ class BaseModel(models.Model):
 
 
 class AuditLog(BaseModel):
-    """hst_audit_logs (D-52): bitácora de los cambios administrativos. Quién hizo qué, sobre qué y qué cambió.
-    Solo se agregan filas; nunca se editan ni se borran desde la aplicación. created_at es el momento del cambio."""
+    """hst_audit_logs: solo se agregan filas; nunca se editan ni se borran desde la aplicación."""
 
     class Action(models.TextChoices):
         CREATE = 'CREATE', 'Creó'

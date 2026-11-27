@@ -2,7 +2,7 @@ import brandMark from '../../../assets/brand/brand-mark-light.svg'
 import circleLarge from '../../../assets/brand/circle-large.svg'
 import circleSmall from '../../../assets/brand/circle-small.svg'
 
-// Panel izquierdo del login (Figma "1.0 Login"). Se oculta en pantallas angostas.
+// Se oculta en pantallas angostas.
 function BrandPanel() {
   return (
     <aside className="relative hidden flex-col justify-between overflow-hidden bg-linear-120 from-primary to-accent p-14 text-surface lg:flex">

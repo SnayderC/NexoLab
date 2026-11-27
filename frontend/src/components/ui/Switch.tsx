@@ -6,7 +6,6 @@ type SwitchProps = {
   disabled?: boolean
 }
 
-// Interruptor del Figma 5.1 ("Activo"): índigo encendido, gris apagado.
 function Switch({ checked, onChange, label, id, disabled }: SwitchProps) {
   return (
     <label className="inline-flex cursor-pointer items-center gap-3 has-disabled:cursor-not-allowed has-disabled:opacity-50">

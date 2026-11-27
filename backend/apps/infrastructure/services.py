@@ -1,5 +1,3 @@
-"""Cambios de equipos que tocan también el riesgo (RN-12, RN-23)."""
-
 from django.db import transaction
 from django.utils import timezone
 

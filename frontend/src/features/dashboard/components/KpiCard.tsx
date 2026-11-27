@@ -17,7 +17,6 @@ const toneClasses: Record<KpiTone, string> = {
   success: 'bg-success-bg text-success',
 }
 
-// Tarjeta de indicador global (fila superior del Figma 2.0).
 function KpiCard({ icon: Icon, tone, title, value, detail }: KpiCardProps) {
   return (
     <div className="flex h-28 items-center gap-3 rounded-lg border border-border-subtle bg-surface p-5">

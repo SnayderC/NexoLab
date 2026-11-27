@@ -5,7 +5,7 @@ from apps.core.models import BaseModel
 
 
 class Component(BaseModel):
-    """cat_components: componente afectado (incluye periféricos, software y red; D-02 y D-24)."""
+    """cat_components: incluye periféricos, software y red, que no son equipos."""
 
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=80)
@@ -18,8 +18,6 @@ class Component(BaseModel):
 
 
 class IncidentStatus(BaseModel):
-    """cat_incident_statuses: OPEN | CLOSED."""
-
     OPEN = 'OPEN'
     CLOSED = 'CLOSED'
 
@@ -35,8 +33,6 @@ class IncidentStatus(BaseModel):
 
 
 class ResolutionAction(BaseModel):
-    """cat_resolution_actions: RESOLVED | REPLACEMENT_REQUIRED | REFERRED."""
-
     code = models.CharField(max_length=30, unique=True)
     name = models.CharField(max_length=100)
     is_retirement_action = models.BooleanField(default=False)
@@ -49,8 +45,6 @@ class ResolutionAction(BaseModel):
 
 
 class Incident(BaseModel):
-    """trx_incidents: registro principal de incidencias. Alimenta el modelo K-Means."""
-
     class Priority(models.TextChoices):
         HIGH = 'HIGH', 'Alta'
         MEDIUM = 'MEDIUM', 'Media'
@@ -60,6 +54,8 @@ class Incident(BaseModel):
     incident_number = models.CharField(max_length=20, unique=True, help_text='Ej.: INC-2026-0001')
     device = models.ForeignKey('infrastructure.Device', on_delete=models.PROTECT, related_name='incidents')
     component = models.ForeignKey(Component, on_delete=models.PROTECT, related_name='incidents')
+    # Solo con el componente "Otro".
+    component_other = models.CharField(max_length=60, null=True, blank=True)
     incident_status = models.ForeignKey(IncidentStatus, on_delete=models.PROTECT, related_name='incidents')
     resolution_action = models.ForeignKey(
         ResolutionAction, on_delete=models.PROTECT, null=True, blank=True, related_name='incidents'
@@ -84,3 +80,10 @@ class Incident(BaseModel):
 
     def __str__(self):
         return self.incident_number
+
+    @property
+    def component_label(self):
+        """Ej.: "Otro: Proyector"."""
+        if self.component_other:
+            return f'{self.component.name}: {self.component_other}'
+        return self.component.name

@@ -11,7 +11,6 @@ from apps.users.permissions import IsAdmin
 from . import audit
 from .models import AuditLog
 
-# Campos de control comunes de los catálogos (sección 7).
 CONTROL_FIELDS = ('id', 'is_active', 'created_at', 'updated_at')
 
 
@@ -20,8 +19,6 @@ def _rows(model, *fields):
 
 
 class CatalogsView(APIView):
-    """GET catalogs: catálogos pequeños que usan los formularios y filtros (con sesión)."""
-
     def get(self, request):
         return Response({
             'roles': _rows(Role, 'code', 'name'),
@@ -33,13 +30,11 @@ class CatalogsView(APIView):
         })
 
 
-# ---------- Bitácora de cambios administrativos (D-52) ----------
 
 AUDIT_PAGE_SIZE = 20
 
 
 def _audit_item(log):
-    """Una entrada con los textos en español para la pantalla Bitácora."""
     changes = log.changes or {}
     if log.action == AuditLog.Action.CATALOG_SELECTION:
         rows = [
@@ -67,8 +62,7 @@ def _audit_item(log):
 
 
 class AuditLogListView(APIView):
-    """GET audit-logs (administrador): la bitácora, del cambio más reciente al más antiguo, en páginas de 20.
-    Filtros: entity_type, user_id, from y to (aaaa-mm-dd, hora de Ecuador)."""
+    """Filtros: entity_type, user_id, from y to (aaaa-mm-dd, hora de Ecuador)."""
 
     permission_classes = [IsAdmin]
 

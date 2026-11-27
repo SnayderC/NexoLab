@@ -1,7 +1,5 @@
 import { ApiError, apiRequest } from '../../lib/apiClient'
 
-// Usa la API real: GET/POST laboratories, PATCH laboratories/{id} y
-// POST laboratories/{id}/activate|deactivate (sección 13).
 
 export type LaboratoryListItem = {
   id: number
@@ -48,7 +46,7 @@ export class LaboratoryHasOpenIncidentsError extends Error {
 type DeviceCount = { device_type_id: number; code: string; name: string; count: number }
 type LaboratoryResponse = Omit<LaboratoryListItem, 'device_breakdown'> & { device_counts: DeviceCount[] }
 
-// En la composición, "PC de escritorio" se muestra como "PC" (Figma 5.0).
+// En la composición, "PC de escritorio" se muestra como "PC".
 function toListItem({ device_counts, ...laboratory }: LaboratoryResponse): LaboratoryListItem {
   return {
     ...laboratory,

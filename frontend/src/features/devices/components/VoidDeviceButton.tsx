@@ -7,12 +7,10 @@ import { useVoidDevice } from '../useDevices'
 
 type VoidDeviceButtonProps = {
   device: DeviceListItem
-  // Se llama después de anular, para cerrar el modal que contiene el botón.
   onVoided: () => void
 }
 
-// "Anular equipo" (RN-26, D-56): para un equipo registrado por error y sin incidencias. Con historial, el equipo
-// se retira. No está en el Figma: usa el botón y el diálogo de peligro de "Anular incidencia" (D-39).
+// RN-26: solo sin incidencias. Con historial, el equipo se retira.
 function VoidDeviceButton({ device, onVoided }: VoidDeviceButtonProps) {
   const { showToast } = useToast()
   const voidDevice = useVoidDevice()

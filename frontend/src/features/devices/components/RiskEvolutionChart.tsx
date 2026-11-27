@@ -3,8 +3,7 @@ import type { RiskLevelCode } from '../../../types/catalog'
 import type { DeviceHistory } from '../api'
 import { riskStyles } from './riskStyles'
 
-// Gráfico de escalones del Figma 4.0, dibujado con SVG (decisión D-19, sin Recharts).
-// Cada mes es un tramo horizontal a la altura de su nivel; el cambio de nivel es un tramo vertical.
+// Gráfico de escalones en SVG: cada mes es un tramo horizontal a la altura de su nivel.
 
 const LEVELS: { code: RiskLevelCode; label: string }[] = [
   { code: 'HIGH', label: 'Riesgo alto' },
@@ -38,7 +37,7 @@ type RiskEvolutionChartProps = {
 }
 
 function RiskEvolutionChart({ history }: RiskEvolutionChartProps) {
-  // Sin ningún cálculo por K-Means no hay evolución que mostrar (Figma 4.1).
+  // Sin ningún cálculo por K-Means no hay evolución que mostrar.
   const hasData = history.some((point) => point.classification_method === 'KMEANS')
   const stepWidth = WIDTH / Math.max(history.length, 1)
 
@@ -56,7 +55,6 @@ function RiskEvolutionChart({ history }: RiskEvolutionChartProps) {
       ) : (
         <>
           <div className="relative h-39" role="img" aria-label={describe(history)}>
-            {/* Niveles con su línea guía */}
             <div className="flex h-full flex-col justify-between py-2.5">
               {LEVELS.map((level) => (
                 <div key={level.code} className="flex h-5 items-center gap-3">
@@ -65,7 +63,6 @@ function RiskEvolutionChart({ history }: RiskEvolutionChartProps) {
                 </div>
               ))}
             </div>
-            {/* Escalones, a la derecha de las etiquetas */}
             <div className="absolute inset-y-0 right-0 left-25.5">
               <svg
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}

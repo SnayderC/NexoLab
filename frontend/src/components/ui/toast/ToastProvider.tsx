@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import Toast from './Toast'
 import { ToastContext, type ToastInput } from './toastContext'
 
-// Sección 11: los mensajes se cierran solos a los 4 segundos.
 const TOAST_DURATION_MS = 4000
 
 type ToastItem = Required<ToastInput> & { id: number }

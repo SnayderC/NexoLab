@@ -114,8 +114,7 @@ function DashboardPage() {
 
           <DashboardFilters filters={filters} onChange={setFilters} />
 
-          {/* Retroalimentación de la tutora: primero las incidencias abiertas y debajo los equipos
-              por nivel de riesgo (el Figma 2.0 los tenía al revés). */}
+          {/* Primero las incidencias abiertas y debajo los equipos por nivel de riesgo. */}
           {isPending ? (
             <>
               <TableSkeleton withTitle />

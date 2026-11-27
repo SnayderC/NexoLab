@@ -1,5 +1,5 @@
 """
-Dataset de Kaggle para la carga inicial del modelo (sección 10, disparador INITIAL_LOAD).
+Dataset de Kaggle para la carga inicial del modelo (disparador INITIAL_LOAD).
 
 Archivo: backend/data/ITSM_data.csv (incidencias de TI de una empresa, 2012-2014). No se inserta en las
 tablas de operación: solo se calculan las 3 variables por equipo (CI_Name) para entrenar K-Means.

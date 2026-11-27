@@ -3,7 +3,7 @@ import Badge, { type BadgeTone } from './Badge'
 
 type RiskBadgeProps = {
   level: RiskLevelCode
-  // "short" muestra "Alto"; "long" muestra "Riesgo alto", como en la tabla de equipos.
+  // "short" muestra "Alto"; "long", "Riesgo alto".
   format?: 'short' | 'long'
 }
 

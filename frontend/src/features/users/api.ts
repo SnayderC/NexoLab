@@ -1,9 +1,7 @@
 import { ApiError, apiRequest } from '../../lib/apiClient'
 import type { Role, RoleCode } from '../../types/catalog'
 
-// Usa la API real: GET/POST users, PATCH users/{id}, POST users/{id}/activate|deactivate
-// y POST users/{id}/reset-password (sección 13). Las contraseñas solo viajan al backend,
-// que las guarda con hash.
+// Las contraseñas solo viajan al backend, que las guarda con hash.
 
 export type UserListItem = {
   id: number

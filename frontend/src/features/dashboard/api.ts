@@ -3,8 +3,6 @@ import type { DeviceRiskItem } from '../devices/types'
 import type { RiskLevel } from '../../types/catalog'
 import type { Priority } from '../../types/incident'
 
-// Usa la API real: GET dashboard/summary y POST risk/recalculate (sección 13).
-// El riesgo es el resultado vigente del modelo K-Means (sección 10).
 
 export type DashboardFilters = {
   laboratory_id: number | null
@@ -33,7 +31,7 @@ export type OpenIncidentItem = {
 }
 
 export type DashboardSummary = {
-  // Los indicadores son globales: no cambian con los filtros (Figma 2.2).
+  // Los indicadores son globales: no cambian con los filtros.
   indicators: {
     open_incident_count: number
     open_high_priority_count: number
@@ -84,7 +82,7 @@ export async function getDashboardSummary(filters: DashboardFilters): Promise<Da
 // El cálculo no se pudo completar; el riesgo vigente no cambió.
 export class RiskCalculationError extends Error {}
 
-// Recalcular ahora (solo administrador, disparador MANUAL). Devuelve cuántos equipos quedaron en cada nivel.
+// Devuelve cuántos equipos quedaron en cada nivel.
 export async function recalculateRisk(): Promise<Record<RiskLevel['code'], number>> {
   try {
     const run = await apiRequest<{ level_counts: Record<RiskLevel['code'], number> }>('/risk/recalculate', {

@@ -40,7 +40,6 @@ function Pagination({ page, pageSize, totalItems, onPageChange }: PaginationProp
       <p className="text-text-muted">
         Mostrando {firstItem}–{lastItem} de {totalItems}
       </p>
-      {/* Con una sola página solo se muestra el conteo (Figma 3.0). */}
       {totalPages > 1 && (
         <nav aria-label="Paginación" className="flex items-center gap-2">
           <Button size="sm" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>

@@ -3,11 +3,9 @@ import Skeleton from './Skeleton'
 type TableSkeletonProps = {
   rows?: number
   columns?: number
-  // Muestra la franja del título, como en "Incidencias abiertas" del dashboard.
   withTitle?: boolean
 }
 
-// Tabla gris mientras cargan los datos.
 function TableSkeleton({ rows = 7, columns = 6, withTitle = false }: TableSkeletonProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface" aria-hidden>

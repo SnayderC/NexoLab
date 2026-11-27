@@ -10,7 +10,6 @@ type TabsProps<T extends string> = {
   'aria-label': string
 }
 
-// Pestañas con subrayado, como "Abiertas (7) · Cerradas · Todas" en Incidencias.
 function Tabs<T extends string>({ tabs, value, onChange, 'aria-label': ariaLabel }: TabsProps<T>) {
   return (
     <div role="tablist" aria-label={ariaLabel} className="flex gap-6 border-b border-border">

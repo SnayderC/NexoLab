@@ -21,7 +21,6 @@ const priorityOptions: SelectOption[] = [
   { value: 'LOW', label: 'Baja' },
 ]
 
-// Barra de filtros del Figma 3.0: búsqueda, laboratorio, prioridad y rango de fechas de la falla.
 function IncidentFilters({ filters, onChange }: IncidentFiltersProps) {
   const { options } = useDeviceOptions()
   const laboratoryOptions: SelectOption[] = [

@@ -12,7 +12,6 @@ function ProfileRow({ label, value }: { label: string; value: string }) {
   )
 }
 
-// Mi perfil (Figma 6.0 administrador y 6.4 técnico).
 function ProfilePage() {
   const { user } = useCurrentUser()
   const fullName = `${user.first_name} ${user.last_name}`

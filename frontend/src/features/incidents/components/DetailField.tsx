@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 
-// Dato de solo lectura: etiqueta gris arriba y valor debajo.
 function DetailField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1">

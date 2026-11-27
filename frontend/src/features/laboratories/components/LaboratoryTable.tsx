@@ -9,7 +9,6 @@ type LaboratoryTableProps = {
   onToggleActive: (laboratory: LaboratoryListItem) => void
 }
 
-// Tabla del Figma "5.0 Laboratorios / Lista". Anchos del Figma más el relleno de la celda.
 function LaboratoryTable({ laboratories, onEdit, onToggleActive }: LaboratoryTableProps) {
   const totalActiveDevices = laboratories.reduce((sum, lab) => sum + lab.active_device_count, 0)
 

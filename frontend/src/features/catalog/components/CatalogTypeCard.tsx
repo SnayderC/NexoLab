@@ -31,7 +31,7 @@ import {
 } from 'lucide-react'
 import type { CatalogType } from '../api'
 
-// Ícono de cada tipo, como en el Figma 5.9. Un tipo nuevo usa una caja genérica.
+// Un tipo nuevo usa una caja genérica.
 const typeIcons: Record<string, LucideIcon> = {
   NAS: HardDrive, CDO: ScanLine, CIP: Cctv, CAM: Webcam, CAU: SlidersHorizontal, DDE: HardDrive,
   VDC: Video, ESC: Scan, FWL: Shield, IMP: Printer, IMF: Printer, KIO: PanelTop, LAP: Laptop,
@@ -46,7 +46,6 @@ type CatalogTypeCardProps = {
   onToggle: () => void
 }
 
-// Tarjeta de un tipo con su interruptor (Figma 5.9). Seleccionada: borde azul.
 function CatalogTypeCard({ type, isSelected, onToggle }: CatalogTypeCardProps) {
   const Icon = typeIcons[type.code] ?? Box
 

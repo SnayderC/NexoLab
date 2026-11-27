@@ -49,8 +49,6 @@ const columns: TableColumn<AuditLog>[] = [
   { key: 'changes', header: 'Cambios', render: (log) => <AuditChanges changes={log.changes} /> },
 ]
 
-// Administración › Bitácora (D-52): quién cambió qué en usuarios, laboratorios, equipos, catálogo e incidencias.
-// No está en el Figma: usa la tabla, los filtros y la paginación de las demás pantallas de administración.
 function AuditLogPage() {
   const [filters, setFilters] = useState(initialFilters)
   const { data, isPending, isError, refetch } = useAuditLogs(filters)

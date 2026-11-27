@@ -1,4 +1,4 @@
-"""Pruebas de autenticación, permisos y administración de usuarios (RN-01 a RN-06). Ejecutar: python manage.py test"""
+"""Pruebas de autenticación, permisos y administración de usuarios."""
 
 from django.core.cache import cache
 from django.urls import reverse
@@ -93,7 +93,7 @@ class LoginTests(AuthTestCase):
 
 
 class LoginAttemptTests(AuthTestCase):
-    """RN-25 (D-46): 5 intentos fallidos bloquean el login 15 minutos."""
+    """RN-25: 5 intentos fallidos bloquean el login 15 minutos."""
 
     def test_rn25_bloquea_tras_cinco_intentos_fallidos(self):
         for _ in range(5):
@@ -124,7 +124,7 @@ class LoginAttemptTests(AuthTestCase):
 
 class SessionTests(AuthTestCase):
     def test_me_sin_sesion_es_rechazado(self):
-        # D-47: 401 (no 403) para que el frontend lleve al login; sin la ventana de contraseña del navegador.
+        # 401 (no 403) para que el frontend lleve al login; sin la ventana de contraseña del navegador.
         response = self.client.get(reverse('auth-me'))
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
         self.assertEqual(response['WWW-Authenticate'], 'Session')
@@ -207,7 +207,7 @@ class PermissionTests(AuthTestCase):
 
 
 class UserAdministrationTests(AuthTestCase):
-    """Administración de usuarios (Figma 5.15 a 5.18, RN-03 a RN-05)."""
+    """RN-03 a RN-05."""
 
     def setUp(self):
         self.client.force_authenticate(self.admin)

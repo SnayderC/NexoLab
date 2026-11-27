@@ -1,6 +1,5 @@
 import type { BaseRecord } from './base'
 
-// Tablas cat_ de docs/NEXOLAB_BD_v4.dbml.
 
 export type RoleCode = 'TECHNICIAN' | 'ADMIN'
 

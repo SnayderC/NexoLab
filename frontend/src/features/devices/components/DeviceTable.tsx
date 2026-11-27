@@ -13,7 +13,6 @@ type DeviceTableProps = {
   footer: ReactNode
 }
 
-// Tabla del Figma "5.4 Equipos / Lista". Anchos del Figma más el relleno de la celda.
 function DeviceTable({ devices, onEdit, emptyState, footer }: DeviceTableProps) {
   const navigate = useNavigate()
 

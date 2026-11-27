@@ -1,5 +1,3 @@
-"""Consultas del riesgo vigente que usan el dashboard y las pantallas de equipos."""
-
 from .models import DeviceRiskResult, KmeansRun
 
 
@@ -8,7 +6,6 @@ def _float(value):
 
 
 def current_results():
-    """Resultado vigente de cada equipo (is_current), con lo que muestran las tarjetas."""
     return DeviceRiskResult.objects.filter(is_current=True).select_related(
         'device__laboratory', 'device__device_type', 'risk_level', 'kmeans_centroid'
     )
@@ -22,7 +19,6 @@ def latest_run():
 
 
 def risk_item(result):
-    """Tarjeta de riesgo de un equipo (Figma 2.0 y 4.0)."""
     device = result.device
     return {
         'device_code': device.code,
@@ -37,7 +33,6 @@ def risk_item(result):
 
 
 def centroid_profile(centroid):
-    """Perfil promedio de un grupo (centroide), en incidencias y días."""
     return {
         'avg_incident_count': _float(centroid.avg_incident_count),
         'avg_days_since_last_failure': _float(centroid.avg_days_since_last_failure),

@@ -10,13 +10,12 @@ import type { OpenIncidentItem } from '../api'
 
 type OpenIncidentsTableProps = {
   incidents: OpenIncidentItem[]
-  // Referencia para "hace 1 h".
   now: string
   // RN-24 y RN-27: "Cerrar" solo en las que el usuario puede cerrar; en las demás, "Ver".
   canClose: (incident: OpenIncidentItem) => boolean
 }
 
-// Pedido de la MSc (D-60): la sección se puede minimizar. El navegador recuerda la elección.
+// El navegador recuerda si la sección está minimizada.
 const COLLAPSED_STORAGE_KEY = 'nexolab.dashboard.openIncidentsCollapsed'
 const CONTENT_ID = 'open-incidents-content'
 
@@ -61,7 +60,7 @@ function OpenIncidentsTable({ incidents, now, canClose }: OpenIncidentsTableProp
       key: 'action',
       header: '',
       className: 'w-20',
-      // Los modales "Cerrar incidencia" y "Detalle" viven sobre /incidencias (sección 12).
+      // Los modales "Cerrar incidencia" y "Detalle" viven sobre /incidencias.
       render: (incident) => (
         <Button
           size="sm"
@@ -76,7 +75,6 @@ function OpenIncidentsTable({ incidents, now, canClose }: OpenIncidentsTableProp
 
   return (
     <Table
-      // Minimizada, el título dice cuántas hay.
       title={collapsed ? `Incidencias abiertas (${incidents.length})` : 'Incidencias abiertas'}
       caption="Incidencias abiertas"
       collapsed={collapsed}

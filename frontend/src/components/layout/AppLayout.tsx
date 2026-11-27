@@ -3,8 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 
-// D-51: en escritorio (≥ 1280 px) el menú lateral está siempre visible. Por debajo (tablet, laptops pequeñas)
-// se abre con el botón ☰ de la barra superior y se cierra al elegir una opción, al tocar fuera o con Escape.
+// Por debajo de 1280 px el menú lateral se abre con el botón ☰ de la barra superior.
 function AppLayout() {
   const { pathname } = useLocation()
   // Se guarda en qué pantalla se abrió el menú: al cambiar de pantalla queda cerrado solo, sin un efecto extra.

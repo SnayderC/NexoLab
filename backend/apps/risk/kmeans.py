@@ -1,5 +1,5 @@
 """
-Algoritmo de riesgo (sección 10): variables por equipo, K-Means con k = 3 y asignación de niveles.
+Algoritmo de riesgo: variables por equipo, K-Means con k = 3 y asignación de niveles.
 No usa la base de datos; services.py lo alimenta y guarda los resultados.
 """
 
@@ -19,7 +19,6 @@ INITIALIZATIONS = 10
 FEATURES = ['incident_count', 'days_since_last_failure', 'avg_failure_interval_days']
 # Mínimo de incidencias para entrar al algoritmo (RN-23).
 MIN_INCIDENTS = 2
-# Orden de los niveles, del grupo de mayor riesgo al de menor.
 LEVELS_BY_RISK = ['HIGH', 'MEDIUM', 'LOW']
 
 SECONDS_PER_DAY = 86400
@@ -40,7 +39,6 @@ class Features:
 
 
 def compute_features(opened_at: list[datetime], now: datetime) -> Features:
-    """Las 3 variables de un equipo a partir de las fechas de sus incidencias válidas."""
     if not opened_at:
         return Features(0, None, None)
     dates = sorted(opened_at)

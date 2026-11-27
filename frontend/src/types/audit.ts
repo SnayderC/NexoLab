@@ -1,4 +1,4 @@
-// hst_audit_logs (D-52): bitácora de cambios administrativos. Los nombres en español los arma el backend.
+// hst_audit_logs. Los nombres en español los arma el backend.
 
 export type AuditAction =
   | 'CREATE'

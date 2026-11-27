@@ -1,8 +1,8 @@
 from django.conf import settings
 from django.contrib.sessions.middleware import SessionMiddleware
 
-# D-59: cabecera con la llave de la sesión de Django. El frontend la guarda en sessionStorage, que es propio de cada
-# pestaña, así que dos pestañas pueden tener sesiones de usuarios distintos (por ejemplo, administrador y técnico).
+# El frontend guarda la llave en sessionStorage, que es propio de cada pestaña: dos pestañas pueden tener
+# sesiones de usuarios distintos.
 SESSION_HEADER = 'X-Session-Key'
 
 
@@ -20,7 +20,6 @@ class TabSessionMiddleware(SessionMiddleware):
     def process_response(self, request, response):
         response = super().process_response(request, response)
         cookie_name = settings.SESSION_COOKIE_NAME
-        # Django pondría la llave en una cookie; aquí no se usa.
         response.cookies.pop(cookie_name, None)
         if cookie_name in request.COOKIES:
             # Cookie que dejó la versión anterior: se borra para que no confunda.

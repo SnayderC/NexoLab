@@ -8,7 +8,6 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant
   size?: ButtonSize
   icon?: LucideIcon
-  // Muestra un indicador girando y deshabilita el botón mientras se envía algo.
   isLoading?: boolean
 }
 
@@ -16,7 +15,6 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: 'border-transparent bg-linear-to-r from-primary to-accent text-surface hover:opacity-90',
   secondary: 'border-border bg-surface text-text hover:bg-background',
   danger: 'border-transparent bg-danger-strong text-surface hover:opacity-90',
-  // Sobre avisos azules, como "Recalcular ahora" en el dashboard.
   info: 'border-info-border bg-surface text-info-text hover:bg-info-bg',
 }
 
@@ -41,7 +39,7 @@ function Button({
   children,
   ...props
 }: ButtonProps) {
-  // Figma 3.8 y 4.2: el botón principal deshabilitado es gris, no el degradado atenuado.
+  // Deshabilitado es gris, no el degradado atenuado.
   const appearance =
     disabled && !isLoading && variant === 'primary'
       ? 'border-transparent bg-border-subtle text-text-disabled'

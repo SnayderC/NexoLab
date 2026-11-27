@@ -1,4 +1,4 @@
-"""Cliente de pruebas que maneja la sesión como el frontend (D-59): la llave en la cabecera X-Session-Key."""
+"""Cliente de pruebas que maneja la sesión como el frontend: la llave en la cabecera X-Session-Key."""
 
 from django.conf import settings
 from rest_framework import test

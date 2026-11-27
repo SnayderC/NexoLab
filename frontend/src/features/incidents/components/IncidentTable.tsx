@@ -12,7 +12,7 @@ type IncidentTableProps = {
   incidents: IncidentListItem[]
   status: IncidentStatusFilter
   now: string
-  // Incidencia recién registrada, que se resalta (Figma 3.7).
+  // Incidencia recién registrada, que se resalta.
   highlightedNumber: string | null
   // Sin esta función (administrador en su modo normal, RN-24) las abiertas solo se pueden ver.
   onCloseIncident?: (incidentNumber: string) => void
@@ -34,7 +34,6 @@ function IncidentTable({
   emptyState,
   footer,
 }: IncidentTableProps) {
-  // Anchos del Figma 3.0 más el relleno de la celda (12 px por lado).
   const columns: TableColumn<IncidentListItem>[] = [
     { key: 'number', header: 'N.º', className: 'w-29 whitespace-nowrap', render: (incident) => incident.incident_number },
     {

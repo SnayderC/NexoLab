@@ -1,7 +1,6 @@
 import { Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-// Aviso gris con ícono de información, como "Equipo retirado el…" (Figma 4.2).
 function Notice({ children }: { children: ReactNode }) {
   return (
     <div role="status" className="flex items-center gap-3 rounded-lg border border-border bg-background p-4">

@@ -17,7 +17,7 @@ export const CLOSE_INCIDENT_FORM_ID = 'close-incident-form'
 const MAX_TEXT_LENGTH = 500
 
 // RN-17: solución aplicada de 10 a 500 caracteres, resultado obligatorio y cierre entre la falla y ahora.
-// La solución se guarda en la columna `diagnosis` (D-44: solo cambió el nombre visible).
+// La solución se guarda en la columna `diagnosis`.
 function buildSchema(openedAt: string) {
   return z
     .object({
@@ -54,11 +54,9 @@ type CloseIncidentFormProps = {
   onSubmit: (input: CloseIncidentInput) => void
 }
 
-// Campos del Figma "3.8 Cerrar / Vacío" a "3.10 Cerrar / Errores de validación".
 function CloseIncidentForm({ incident, closedByName, onSubmit }: CloseIncidentFormProps) {
   const schema = useMemo(() => buildSchema(incident.opened_at), [incident.opened_at])
-  // Pedido de la MSc (D-61): el calendario solo deja elegir entre la apertura y el momento de cerrar; los demás
-  // días salen en gris. Se fija al abrir el formulario, que también es el valor inicial.
+  // El calendario solo deja elegir entre la apertura y el momento en que se abre el formulario.
   const [now] = useState(() => toDateTimeInputValue(new Date().toISOString()))
   const minClosedAt = toDateTimeInputValue(incident.opened_at)
   const resolutionActions = (useCatalogs().data?.resolution_actions ?? []).filter((action) => action.is_active)
@@ -173,7 +171,7 @@ function CloseIncidentForm({ incident, closedByName, onSubmit }: CloseIncidentFo
         />
       </FormField>
 
-      {/* Vista previa: el tiempo de atención lo calcula el backend al cerrar (RN-18). */}
+      {/* Vista previa: el valor guardado lo calcula el backend (RN-18). */}
       <div className="flex flex-col gap-2 rounded-lg bg-info-bg p-4 text-info-text">
         <p className="font-medium">Tiempo de atención: {minutes >= 0 ? formatDuration(minutes) : '—'}</p>
         <p>Cerrada por: {closedByName}</p>

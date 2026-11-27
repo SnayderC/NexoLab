@@ -1,5 +1,3 @@
-"""Consultas de laboratorios y equipos que usan varias vistas."""
-
 from collections import defaultdict
 
 from django.db.models import Count, Q
@@ -13,7 +11,6 @@ ACTIVE_DEVICE = Q(is_active=True, device_status__code=DeviceStatus.ACTIVE)
 
 
 def laboratories_with_counts():
-    """Laboratorios con su responsable, equipos activos e incidencias abiertas no anuladas."""
     return (
         Laboratory.objects.select_related('responsible_technician')
         .annotate(
@@ -40,7 +37,7 @@ def open_incident_count(laboratory_id):
 
 
 def device_counts_by_laboratory():
-    """Composición de equipos activos por tipo, en el orden del catálogo: {laboratory_id: [...]}."""
+    """{laboratory_id: [...]}, en el orden del catálogo."""
     rows = (
         Device.objects.filter(ACTIVE_DEVICE)
         .values('laboratory_id', 'device_type_id', 'device_type__code', 'device_type__name')

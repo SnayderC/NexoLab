@@ -1,7 +1,6 @@
 import { apiRequest } from '../../lib/apiClient'
 import type { AuditEntityType, AuditLog } from '../../types/audit'
 
-// Usa la API real: GET audit-logs (administrador, D-52).
 
 export const AUDIT_PAGE_SIZE = 20
 

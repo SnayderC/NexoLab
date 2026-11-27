@@ -1,6 +1,5 @@
 import { LoaderCircle } from 'lucide-react'
 
-// Indicador de carga a pantalla completa, por ejemplo mientras se verifica la sesión.
 function PageLoader() {
   return (
     <div role="status" className="flex min-h-screen items-center justify-center bg-background">

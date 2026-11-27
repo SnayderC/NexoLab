@@ -1,5 +1,3 @@
-"""Resúmenes de una ejecución de K-Means que usan el comando y la API."""
-
 from django.db.models import Count
 
 from .models import KmeansRun, RiskLevel

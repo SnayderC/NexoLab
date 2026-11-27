@@ -1,6 +1,4 @@
 """
-Tareas de Celery del modelo de riesgo (D-55, RF11, RNF07).
-
 - recalculate_risk_task: ejecuta K-Means. La usan Celery Beat (cada 15 minutos, disparador SCHEDULED) y
   schedule_recalculation.
 - schedule_recalculation: la encola después de confirmar el cambio que la dispara (cierre o anulación de una

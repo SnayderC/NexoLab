@@ -61,7 +61,6 @@ const deviceColumns: TableColumn<TopDevice>[] = [
   },
 ]
 
-// Pantalla "Reportes" (D-40). No está en el Figma: usa sus tarjetas, tablas y colores.
 function ReportsPage() {
   const [filters, setFilters] = useState<Filters>(() => {
     const today = new Date()

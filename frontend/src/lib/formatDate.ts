@@ -17,7 +17,6 @@ const timeFormatter = new Intl.DateTimeFormat('es-EC', {
   timeZone: TIME_ZONE,
 })
 
-// Partes de la fecha en Ecuador, para armar los valores de los campos de fecha.
 const isoPartsFormatter = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric',
   month: '2-digit',
@@ -28,12 +27,10 @@ const isoPartsFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: TIME_ZONE,
 })
 
-// Formato dd/mm/aaaa, como en el prototipo.
 export function formatDate(date: Date | string): string {
   return dateFormatter.format(new Date(date))
 }
 
-// Formato hh:mm (24 horas).
 export function formatTime(date: Date | string): string {
   return timeFormatter.format(new Date(date))
 }

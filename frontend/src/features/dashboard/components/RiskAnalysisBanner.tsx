@@ -5,7 +5,7 @@ import type { DashboardSummary } from '../api'
 
 type RiskAnalysisBannerProps = {
   lastRun: DashboardSummary['last_run']
-  // Solo el administrador puede recalcular (sección 3).
+  // Solo el administrador puede recalcular.
   canRecalculate: boolean
   isRecalculating: boolean
   onRecalculate: () => void

@@ -38,7 +38,7 @@ function IncidentListPage() {
   const [filters, setFilters] = useState(initialFilters)
   const { data, isPending, isError, refetch } = useIncidentList(filters)
 
-  // Al volver de "Registrar incidencia" se resalta la nueva (Figma 3.7).
+  // Al volver de "Registrar incidencia" se resalta la nueva.
   const highlightedNumber = (location.state as { highlight?: string } | null)?.highlight ?? null
 
   const hasActiveFilters =
@@ -49,7 +49,6 @@ function IncidentListPage() {
     filters.to !== null
 
   function updateFilters(changes: Partial<IncidentListFilters>) {
-    // Cualquier cambio de filtro vuelve a la primera página.
     setFilters((current) => ({ ...current, page: 1, ...changes }))
   }
 

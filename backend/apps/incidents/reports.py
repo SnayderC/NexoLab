@@ -1,6 +1,4 @@
 """
-GET reports/summary (D-40): resumen de un periodo para la pantalla Reportes.
-
 Filtros: from y to (aaaa-mm-dd, hora de Ecuador; por defecto los últimos 30 días) y laboratory_id.
 Una incidencia cuenta como registrada si su falla (opened_at) cae en el periodo, y como cerrada si su
 cierre (closed_at) cae en el periodo. Las anuladas no cuentan (RN-22).
@@ -31,8 +29,6 @@ def _round(value):
 
 
 class ReportSummaryView(APIView):
-    """Con sesión: técnicos y administradores consultan los mismos reportes."""
-
     def get(self, request):
         today = timezone.localdate()
         date_to = parse_date(request.query_params.get('to') or '') or today
@@ -96,7 +92,6 @@ class ReportSummaryView(APIView):
             row['closed_by_id']: row
             for row in closed.values('closed_by_id').annotate(total=Count('id'), avg=Avg('resolution_time_minutes'))
         }
-        # Solo quienes registraron o cerraron algo en el periodo.
         users = User.objects.filter(id__in=set(reported) | set(closed_stats)).order_by('first_name', 'last_name')
         rows = [
             {

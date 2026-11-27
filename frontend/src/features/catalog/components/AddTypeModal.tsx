@@ -16,14 +16,13 @@ const typeSchema = z.object({
     .string()
     .trim()
     .min(1, 'Ingresa el código')
-    // D-37: el código del tipo forma parte del código del equipo (H103-PC-01).
+    // El código del tipo forma parte del código del equipo (H103-PC-01).
     .regex(/^[A-Za-z]{2,5}$/, 'De 2 a 5 letras, sin números ni espacios'),
   name: z.string().trim().min(1, 'Ingresa el nombre').max(80, 'Máximo 80 caracteres'),
 })
 
 type TypeValues = z.infer<typeof typeSchema>
 
-// Figma "5.14 Catálogo / Agregar tipo".
 function AddTypeModal({ onClose }: { onClose: () => void }) {
   const { showToast } = useToast()
   const addType = useAddCatalogType()
