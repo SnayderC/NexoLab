@@ -11,8 +11,8 @@
 > **Revisión del documento final (23/11/2026):** lo que aún falta corregir en "Grupo F - Documento de Caso Práctico
 > Final.docx" está en [REVISION_DEL_DOCUMENTO_FINAL.md](REVISION_DEL_DOCUMENTO_FINAL.md). Su sección 8 trae los
 > cuatro cambios pedidos por la MSc el 23/11/2026 (RN-27, D-58 a D-61) y, en la 8.3, el campo "¿Qué componente?" del
-> 26/11/2026 (D-62), con los textos listos para la tesis y las cifras nuevas: **116 pruebas del backend y 23 del
-> frontend (139 en total)**.
+> 26/11/2026 (D-62), con los textos listos para la tesis y las cifras nuevas: **117 pruebas del backend y 23 del
+> frontend (140 en total)**.
 
 ---
 
@@ -61,7 +61,7 @@ Revisado contra el PDF "Grupo F - CAPITULO 3". Las decisiones las tomó el autor
 | 14 | **Administrador y técnico** | RF06 y RF08: actor "técnico y administrador" | El administrador registra y cierra solo en **modo técnico** (pedido de la revisión, RN-24) | Ajustar RF01, RF06 y RF08 (1.2.h) y agregar RF14 (1.3) |
 | 15 | **Funciones agregadas** | No están | Reportes, bitácora, anular incidencias y equipos, modo técnico, respaldos | Agregar RF14 a RF17 (1.3) |
 | 16 | **Base de datos** | — | DBML v4.2: **15 tablas y 20 relaciones** (v4.1 agregó la bitácora; v4.2, la columna `component_other`, D-62) | Usarlo para el diagrama ER (sección 5.3) |
-| 17 | **Pruebas** | 3.6: pruebas funcionales | 116 pruebas automáticas del backend y 23 del frontend | Agregar el párrafo 1.2.i a 3.6 |
+| 17 | **Pruebas** | 3.6: pruebas funcionales | 117 pruebas automáticas del backend y 23 del frontend | Agregar el párrafo 1.2.i a 3.6 |
 | 18 | **Tablero Kanban** | Tabla 34 con fechas | El repositorio no tiene tablero; la evidencia es el historial de Git | Llenar la Tabla 34 con las fechas de la sección 4 (1.2.j) |
 
 ### Pendiente de ustedes
@@ -187,7 +187,7 @@ cálculo se hizo en el momento.
 - **HU01:** agregar el mismo criterio. El requisito completo es el RF14 (sección 1.3).
 
 **i) Pruebas (#17), párrafo para agregar en 3.6**
-> Además de los casos de prueba, el sistema cuenta con 139 pruebas automáticas: 116 del backend (reglas de negocio,
+> Además de los casos de prueba, el sistema cuenta con 140 pruebas automáticas: 117 del backend (reglas de negocio,
 > permisos, modelo K-Means, tareas de Celery y bitácora, ejecutadas sobre PostgreSQL) y 23 del frontend (formularios,
 > menús por rol y manejo de la sesión, con Vitest). Se ejecutan antes de cada cambio, junto con la revisión de estilo
 > (lint) y la compilación, de modo que cada versión queda verificada.
@@ -217,7 +217,7 @@ tablero, mencionar que el seguimiento se hizo con el historial de commits de Git
 - **Registra incidencias** por laboratorio y equipo, calcula el tiempo de atención y retira el equipo cuando la acción de cierre es "Requiere reemplazo".
 - **Clasifica los equipos** en riesgo alto, medio y bajo con **K-Means (k = 3)** de scikit-learn, usando tres variables: número de incidencias, días desde la última falla e intervalo promedio entre fallas. El cálculo se ejecuta **en segundo plano con Celery y Redis**, cada 15 minutos y al cerrar incidencias.
 - **Al inicio aprende de un dataset público de Kaggle:** 2 519 incidencias, con una silueta de 0,52. Cuando el laboratorio llega a 30 equipos con historial propio, aprende de sus datos; con los de demostración, la silueta fue de 0,39.
-- **Se validó** con 139 pruebas automáticas (116 del backend y 23 del frontend) y datos de demostración: 10 laboratorios, 432 equipos y 325 incidencias simuladas.
+- **Se validó** con 140 pruebas automáticas (117 del backend y 23 del frontend) y datos de demostración: 10 laboratorios, 432 equipos y 325 incidencias simuladas.
 
 **Palabras clave sugeridas:** gestión de incidencias, K-Means, aprendizaje no supervisado, mantenimiento de equipos, aplicación web.
 **Keywords:** incident management, K-Means, unsupervised learning, equipment maintenance, web application.
@@ -616,13 +616,13 @@ docker compose exec backend python manage.py test apps           # 111 pruebas
 
 ### 7.1 Pruebas automáticas
 
-**Resultado al 26/11/2026: 116 pruebas del backend, todas correctas** (`Ran 116 tests ... OK`, 19,6 s). Al 16/11/2026 eran 111; las 5 nuevas son de los cambios pedidos por la MSc (RN-27, D-59 y D-62). Son pruebas de integración del backend con Django y PostgreSQL: cada una llama a la API o al servicio real y revisa la respuesta y la base de datos.
+**Resultado al 27/11/2026: 117 pruebas del backend, todas correctas** (`Ran 117 tests ... OK`, 20,6 s). Al 16/11/2026 eran 111; las 5 nuevas son de los cambios pedidos por la MSc (RN-27, D-59 y D-62). Son pruebas de integración del backend con Django y PostgreSQL: cada una llama a la API o al servicio real y revisa la respuesta y la base de datos.
 
 | Módulo | Pruebas | Qué cubren |
 |---|---|---|
 | `users` | 30 | Login, límite de intentos (RN-25), CSRF, sesión (401), una sesión por pestaña (D-59), RN-01 a RN-06, cambio de contraseña, gestión de usuarios |
 | `infrastructure` | 26 | Laboratorios (RN-10), equipos (RN-11, RN-12, D-21, D-43), anular equipos (RN-26), recálculo al registrar un equipo, historial y permisos |
-| `incidents` | 28 | Registro (RN-13 a RN-16), cierre (RN-17 a RN-21; solo quien la registró, RN-27), anulación (RN-22), modo técnico (RN-24), catálogo (RN-07 a RN-09) y reportes |
+| `incidents` | 30 | Registro (RN-13 a RN-16, con recálculo del riesgo, D-63), cierre (RN-17 a RN-21; solo quien la registró, RN-27), anulación (RN-22), modo técnico (RN-24), catálogo (RN-07 a RN-09) y reportes |
 | `risk` | 27 | Variables, entrenamiento, semilla fija, niveles, RN-23, Kaggle, fallos del modelo, dashboard, **tareas de Celery** (programada, encolado, Redis caído, errores) y análisis de k |
 | `core` | 4 | Bitácora (D-52): qué acciones se registran, solo los campos que cambiaron, que nunca guarde contraseñas, filtros y permisos |
 
@@ -876,7 +876,7 @@ navegador; para Word se pueden exportar a PNG). Informe completo: `docs/evidenci
 - **Arranque en frío.** Usar un dataset público resolvió el arranque sin historial; pasar a los datos propios a partir de un mínimo configurable permite usar el sistema en laboratorios de distintos tamaños.
 - **Trazabilidad del modelo.** Guardar cada ejecución con sus métricas permite auditar por qué un equipo cambió de nivel.
 - **Validación en el servidor.** Validar todo en el backend, no solo en la pantalla, protege las reglas aunque se use la API directamente.
-- **Calidad verificable.** 139 pruebas automáticas, la medición de rendimiento y la bitácora convierten los requisitos no funcionales en evidencia, no en promesas.
+- **Calidad verificable.** 140 pruebas automáticas, la medición de rendimiento y la bitácora convierten los requisitos no funcionales en evidencia, no en promesas.
 
 **Recomendaciones (trabajo futuro):**
 - Repetir el análisis de k (`python manage.py analizar_k`) cuando el historial crezca; con más datos, k = 4 podría separar mejor los grupos.

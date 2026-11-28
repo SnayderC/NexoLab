@@ -1,7 +1,7 @@
 # Lo que falta agregar al documento final de la tesis
 
 > **Para quién es:** para quien edita "Grupo F - Documento de Caso Práctico Final (1).docx".
-> **Qué se revisó:** ese archivo, completo, contra el sistema tal como está el 26/11/2026 (código, base de datos y
+> **Qué se revisó:** ese archivo, completo, contra el sistema tal como está el 27/11/2026 (código, base de datos y
 > pruebas).
 > **Cómo usarlo:** seguir las secciones en orden; cada texto dice dónde va y está listo para pegar. Al final hay una
 > lista para ir marcando.
@@ -11,7 +11,8 @@
 ## Resumen
 
 El documento está bien redactado y lo que dice es correcto **para el sistema del 16/11/2026**. Desde entonces el
-sistema cambió en cinco puntos que pidió la MSc, y el documento todavía no los menciona:
+sistema cambió en cinco puntos que pidió la MSc y en una corrección encontrada en las pruebas, y el documento todavía
+no los menciona:
 
 | Cambio | Qué hace ahora el sistema | Decisión |
 |---|---|---|
@@ -20,8 +21,9 @@ sistema cambió en cinco puntos que pidió la MSc, y el documento todavía no lo
 | Incidencias abiertas plegables | En el dashboard, la sección se puede minimizar | D-60 |
 | Calendario del cierre limitado | La fecha de cierre solo se puede elegir entre la apertura y el momento de cerrar | D-61 |
 | "¿Qué componente?" con "Otro" | Al elegir "Otro" aparece un campo obligatorio para escribir cuál es; se muestra como "Otro: Proyector" | D-62 |
+| Recálculo al registrar | Registrar una incidencia también recalcula el riesgo en segundo plano. Antes solo se hacía al cerrarla, y la página del equipo mostraba el conteo anterior (por ejemplo, 0 incidencias) hasta el cierre o el siguiente recálculo programado | D-63 |
 
-Por eso cambian también las cifras de pruebas: de **130 a 139** (116 del backend y 23 del frontend).
+Por eso cambian también las cifras de pruebas: de **130 a 140** (117 del backend y 23 del frontend).
 
 Además, **ninguna de las correcciones de la revisión del 23/11 está aplicada** en este archivo (sección 5 de este
 documento).
@@ -30,18 +32,18 @@ documento).
 
 ## 1. Cifras que hay que actualizar
 
-Todas las pruebas se ejecutaron el 26/11/2026 y pasaron.
+Todas las pruebas se ejecutaron el 27/11/2026 y pasaron.
 
 | Dónde | Dice ahora | Debe decir |
 |---|---|---|
-| Resumen | "se realizaron 130 pruebas automatizadas" | "se realizaron 139 pruebas automatizadas" |
-| Abstract | "130 automated tests" | "139 automated tests" |
-| 3.5 Seguimiento y control | "registra 111 pruebas automatizadas del backend y 19 del frontend" | "registra 116 pruebas automatizadas del backend y 23 del frontend" |
-| 3.6 Estrategia de pruebas | "dispone de 111 pruebas automatizadas desarrolladas para el backend y 19 para el frontend" | "dispone de 116 … y 23 para el frontend" |
-| 5.5.2, párrafo de la Tabla 47 | "del 16 de noviembre de 2026, las 111 pruebas del backend y las 19 del frontend" | "del 26 de noviembre de 2026, las 116 pruebas del backend y las 23 del frontend" |
-| 5.5.2, texto y nota de la Figura 32 | "las 111 pruebas finalizaron … en 128,356 segundos" | "las 116 pruebas …" y el tiempo que salga en la captura nueva |
+| Resumen | "se realizaron 130 pruebas automatizadas" | "se realizaron 140 pruebas automatizadas" |
+| Abstract | "130 automated tests" | "140 automated tests" |
+| 3.5 Seguimiento y control | "registra 111 pruebas automatizadas del backend y 19 del frontend" | "registra 117 pruebas automatizadas del backend y 23 del frontend" |
+| 3.6 Estrategia de pruebas | "dispone de 111 pruebas automatizadas desarrolladas para el backend y 19 para el frontend" | "dispone de 117 … y 23 para el frontend" |
+| 5.5.2, párrafo de la Tabla 47 | "del 16 de noviembre de 2026, las 111 pruebas del backend y las 19 del frontend" | "del 27 de noviembre de 2026, las 117 pruebas del backend y las 23 del frontend" |
+| 5.5.2, texto y nota de la Figura 32 | "las 111 pruebas finalizaron … en 128,356 segundos" | "las 117 pruebas …" y el tiempo que salga en la captura nueva |
 | 5.5.2, texto y nota de la Figura 33 | "las 19 pruebas distribuidas en cinco archivos … en 20,33 segundos" | "las 23 pruebas distribuidas en seis archivos …" y el tiempo de la captura nueva |
-| Conclusiones (segundo objetivo) | "111 pruebas automatizadas en el backend y 19 en el frontend" | "116 pruebas automatizadas en el backend y 23 en el frontend" |
+| Conclusiones (segundo objetivo) | "111 pruebas automatizadas en el backend y 19 en el frontend" | "117 pruebas automatizadas en el backend y 23 en el frontend" |
 
 **Tabla 47** (Distribución de las pruebas automatizadas):
 
@@ -49,11 +51,11 @@ Todas las pruebas se ejecutaron el 26/11/2026 y pasaron.
 |---|---|---|---|
 | Backend | Usuarios y autenticación | **30** (antes 28) | Cumple |
 | Backend | Infraestructura y equipos | 26 | Cumple |
-| Backend | Incidencias y reportes | **29** (antes 26) | Cumple |
+| Backend | Incidencias y reportes | **30** (antes 26) | Cumple |
 | Backend | Modelo de riesgo K-Means | 27 | Cumple |
 | Backend | Bitácora de auditoría | 4 | Cumple |
 | Frontend | Componentes, formularios y comunicación con la API | **23** (antes 19) | Cumple |
-| Total | | **139** | 139 satisfactorias |
+| Total | | **140** | 140 satisfactorias |
 
 **Figuras 32 y 33:** hay que tomar las capturas de nuevo, porque las actuales muestran 111 y 19.
 
@@ -100,6 +102,11 @@ futura ni anterior a la fecha de apertura.") por:
 > deshabilita los días fuera de ese rango y el servidor vuelve a validarla. Por trazabilidad, quien registra la
 > incidencia es responsable de cerrarla.
 
+**Tabla 11 (RF11), "Criterios de aceptación".** Reemplazar CA02 ("encolar un nuevo cálculo después del cierre de
+una incidencia.") por:
+
+> CA02: encolar un nuevo cálculo después del registro y del cierre de una incidencia.
+
 **Tabla 12 (RF12), "Criterios de aceptación".** Agregar al final, después de CA07:
 
 > CA08: permitir mostrar u ocultar la sección de incidencias abiertas.
@@ -111,6 +118,11 @@ futura ni anterior a la fecha de apertura.") por:
 ---
 
 ## 3. Capítulo 4: diseño
+
+**4.1, "Procesamiento asíncrono con Celery y Redis".** Reemplazar "Cuando se cierra o anula una incidencia, o se
+registra un nuevo equipo," por:
+
+> Cuando se registra, cierra o anula una incidencia, o se registra un nuevo equipo,
 
 **4.3 Diseño de base de datos, párrafo de trx_incidents.** Reemplazar "Cada incidencia se relaciona con un equipo, un
 componente y un estado." por:
@@ -186,6 +198,16 @@ se implementó…"), agregar:
 > cada pestaña. La sesión continúa administrándose en el servidor con su duración de ocho horas, el modo técnico y
 > la protección CSRF.
 
+**5.3 "Procesamiento en segundo plano y auditoría".** Reemplazar "Cuando se cierra o anula una incidencia, o se
+registra un equipo," por:
+
+> Cuando se registra, cierra o anula una incidencia, o se registra un equipo,
+
+Y al final de ese párrafo agregar:
+
+> El recálculo posterior al registro permite que el historial del equipo refleje de inmediato la nueva incidencia,
+> ya que las incidencias abiertas también forman parte de las variables del modelo.
+
 **Tabla 48 (casos de prueba).** El último caso del documento es el CP43. Agregar:
 
 | Funcionalidad probada | Entrada o acción | Resultado esperado | Resultado obtenido | Estado |
@@ -194,6 +216,7 @@ se implementó…"), agregar:
 | CP45. Sesiones en pestañas | Iniciar sesión como administrador en una pestaña y como técnico en otra | Mantener ambas sesiones | Cada pestaña conserva su usuario; cerrar una no cierra la otra | Cumple |
 | CP46. Fecha de cierre | Abrir el calendario del cierre | Bloquear fechas anteriores a la apertura y posteriores al cierre | Los días fuera del rango aparecen deshabilitados | Cumple |
 | CP47. Componente «Otro» | Registrar una incidencia con «Otro» sin especificar el componente, y luego escribiendo «Proyector» | Rechazar el primer registro y guardar el segundo | Se muestra «Escribe qué componente está afectado»; luego la incidencia aparece como «Otro: Proyector» | Cumple |
+| CP48. Riesgo al registrar | Registrar una incidencia en un equipo sin incidencias y consultar su historial | Mostrar la nueva incidencia en el riesgo actual del equipo | El historial muestra 1 incidencia menos de un segundo después del registro | Cumple |
 
 **Capturas nuevas sugeridas** (pueden ir en 5.2 o en anexos):
 - El dashboard con la sección de incidencias abiertas minimizada.
@@ -224,13 +247,13 @@ En este archivo comprobé que siguen así:
 ## Lista de verificación
 
 - [ ] Cifras de pruebas: Resumen, Abstract, 3.5, 3.6, 5.5.2 y Conclusiones (sección 1)
-- [ ] Tabla 47 con 139 pruebas (sección 1)
+- [ ] Tabla 47 con 140 pruebas (sección 1)
 - [ ] Capturas nuevas de las Figuras 32 y 33 (sección 1)
-- [ ] RF01, RF06, RF08 y RF12; HU05 (sección 2)
-- [ ] Párrafo de trx_incidents, diagrama entidad-relación y diagrama de clases (sección 3)
+- [ ] RF01, RF06, RF08, RF11 y RF12; HU05 (sección 2)
+- [ ] Párrafo de Celery en 4.1, párrafo de trx_incidents, diagrama entidad-relación y diagrama de clases (sección 3)
 - [ ] Textos de 5.2 y 5.3 (sección 4)
 - [ ] Fragmentos 3, 6 y 7 actualizados (sección 4)
-- [ ] CP44 a CP47 en la Tabla 48 (sección 4)
+- [ ] CP44 a CP48 en la Tabla 48 (sección 4)
 - [ ] Capturas nuevas de las funciones agregadas (sección 4)
 - [ ] Correcciones pendientes de la revisión del 23/11 (sección 5)
 - [ ] Al terminar, en Word: clic derecho sobre los índices → Actualizar campos

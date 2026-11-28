@@ -114,7 +114,7 @@ Los crea `seed_demo`. Todos usan la contraseña definida en `DEMO_PASSWORD` (`ba
 | K-Means en segundo plano con Celery y Redis, recálculo cada 15 minutos | Listo |
 | Anular equipo registrado por error y análisis de k (codo y silueta) | Listos |
 | Adaptación a tablet (768 a 1439 px) | Lista |
-| Pruebas: 115 del backend y 21 del frontend | Pasan |
+| Pruebas: 117 del backend y 23 del frontend | Pasan |
 | Documentación final y guion de la demostración (fase 8) | Listo |
 
 El detalle de cada fase está en la sección 15 de `docs/CONTEXTO_DESARROLLO.md`.

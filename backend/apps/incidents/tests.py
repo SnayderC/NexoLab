@@ -276,6 +276,14 @@ class CloseTests(IncidentTestCase):
         self.assertEqual(self.device.device_status.code, 'RETIRED')
         self.assertEqual(self.device.retired_at, closed_at)
 
+    def test_registrar_recalcula_el_riesgo(self):
+        # Una incidencia abierta ya cuenta para el riesgo: el equipo no debe seguir mostrando el cálculo anterior.
+        with self.captureOnCommitCallbacks(execute=True):
+            number = self.register().data['incident_number']
+        run = KmeansRun.objects.get()
+        self.assertEqual((run.trigger_type, run.triggered_by, run.incident.incident_number),
+                         ('INCIDENT_CREATED', self.technician, number))
+
     def test_cerrar_recalcula_el_riesgo_y_un_fallo_no_deshace_el_cierre(self):
         number = self.register().data['incident_number']
         with self.captureOnCommitCallbacks(execute=True):

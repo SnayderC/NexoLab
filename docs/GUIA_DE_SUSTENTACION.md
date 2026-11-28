@@ -265,7 +265,7 @@ Sigan [GUION_DEMOSTRACION.md](GUION_DEMOSTRACION.md). Versión corta para 6 minu
 | Objetivo | Conclusión |
 |---|---|
 | 1. Análisis y base de datos | Base de datos en PostgreSQL con 15 tablas y 20 relaciones, que conserva los antecedentes de cada equipo |
-| 2. Módulos de gestión | Registro, consulta y cierre de incidencias, administración, reportes y bitácora, validados con 139 pruebas automáticas y con el 100 % de las respuestas en menos de 3 s con 10 y 30 usuarios |
+| 2. Módulos de gestión | Registro, consulta y cierre de incidencias, administración, reportes y bitácora, validados con 140 pruebas automáticas y con el 100 % de las respuestas en menos de 3 s con 10 y 30 usuarios |
 | 3. Clustering y panel | K-Means con k = 3 (silueta de 0,522 con Kaggle y 0,395 con los datos de demostración), en segundo plano con Celery y Redis cada 15 minutos |
 | General | Es posible reunir en una sola herramienta la gestión de incidencias y el análisis de fallas, sin sensores, a partir del registro que el técnico ya hace |
 
@@ -279,7 +279,7 @@ Sigan [GUION_DEMOSTRACION.md](GUION_DEMOSTRACION.md). Versión corta para 6 minu
 > "NexoLab convierte cada reparación en información, y esa información le dice al técnico dónde mirar primero."
 
 > **Ojo con las cifras:** la tesis todavía dice 130 pruebas (111 + 19). Si ya actualizaron el documento con
-> [AGREGAR_A_LA_TESIS.md](AGREGAR_A_LA_TESIS.md), digan 139; si no, actualícenlo antes, porque el tribunal compara la
+> [AGREGAR_A_LA_TESIS.md](AGREGAR_A_LA_TESIS.md), digan 140; si no, actualícenlo antes, porque el tribunal compara la
 > diapositiva con el documento.
 
 ---

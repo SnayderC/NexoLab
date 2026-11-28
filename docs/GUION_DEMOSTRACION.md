@@ -103,7 +103,7 @@ Abre **Reportes** y cambia el periodo a mayo–octubre.
 ## 9. Cierre (30 segundos)
 
 > "NexoLab reemplaza el registro informal por un sistema con reglas, guarda el historial completo y usa
-> inteligencia artificial para decir qué equipos atender primero. El sistema tiene 136 pruebas automáticas y cada
+> inteligencia artificial para decir qué equipos atender primero. El sistema tiene 140 pruebas automáticas y cada
 > decisión está documentada."
 
 ---
@@ -138,7 +138,7 @@ Con pocos equipos los grupos no son confiables (unos 10 por grupo es un mínimo 
 sistema sirve para laboratorios de distintos tamaños (D-33).
 
 **¿El técnico espera a que termine el modelo?**
-No. Al cerrar una incidencia, el cálculo se encola en Redis y un *worker* de Celery lo hace en segundo plano. Además,
+No. Al registrar o cerrar una incidencia, el cálculo se encola en Redis y un *worker* de Celery lo hace en segundo plano. Además,
 Celery Beat recalcula el riesgo cada 15 minutos, así los "días desde la última falla" se mantienen al día. Se puede
 mostrar con `docker compose logs -f worker`.
 
@@ -161,7 +161,7 @@ El calendario solo permite desde la apertura de la incidencia hasta ahora; los d
 El administrador lo anula. No se borra: queda como evidencia, pero no cuenta (RN-22).
 
 **¿Cómo saben que funciona?**
-Hay 136 pruebas automáticas (115 del backend y 21 del frontend), y cada
+Hay 140 pruebas automáticas (117 del backend y 23 del frontend), y cada
 ejecución del modelo guarda sus métricas y los datos que usó. El rendimiento se midió: con 10 usuarios a la vez, todas
 las consultas respondieron en menos de 1 segundo.
 

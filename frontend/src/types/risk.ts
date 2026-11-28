@@ -2,9 +2,10 @@ import type { BaseRecord } from './base'
 
 // Tablas hst_ del modelo K-Means. Las columnas numeric se reciben como número.
 
-// SCHEDULED: Celery Beat cada 15 minutos. DEVICE_CHANGE: equipo nuevo.
+// SCHEDULED: Celery Beat cada 15 minutos. DEVICE_CHANGE: equipo nuevo. INCIDENT_CREATED: incidencia registrada.
 export type KmeansTriggerType =
   | 'INITIAL_LOAD'
+  | 'INCIDENT_CREATED'
   | 'INCIDENT_CLOSED'
   | 'CATALOG_CHANGE'
   | 'MANUAL'

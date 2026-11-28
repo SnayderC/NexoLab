@@ -32,15 +32,21 @@ def next_incident_number(year: int) -> str:
 
 @transaction.atomic
 def create_incident(validated_data, reported_by) -> Incident:
-    # Dos registros al mismo tiempo no pueden tomar el mismo número: el candado dura hasta el fin de la transacción.
-    with connection.cursor() as cursor:
-        cursor.execute('SELECT pg_advisory_xact_lock(%s)', [NUMBERING_LOCK_ID])
-    return Incident.objects.create(
-        incident_number=next_incident_number(timezone.localdate().year),
-        incident_status=IncidentStatus.objects.get(code=IncidentStatus.OPEN),
-        reported_by=reported_by,  # RN-15: siempre el usuario de la sesión
-        **validated_data,
-    )
+    # El candado dura hasta el fin de la transacción: sin transaction.atomic se soltaría al terminar la consulta y dos
+    # registros al mismo tiempo podrían tomar el mismo número.
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT pg_advisory_xact_lock(%s)', [NUMBERING_LOCK_ID])
+        incident = Incident.objects.create(
+            incident_number=next_incident_number(timezone.localdate().year),
+            incident_status=IncidentStatus.objects.get(code=IncidentStatus.OPEN),
+            reported_by=reported_by,  # RN-15: siempre el usuario de la sesión
+            **validated_data,
+        )
+        # Las incidencias abiertas cuentan para el riesgo: sin recalcular, el equipo seguiría mostrando el cálculo
+        # anterior. Se encola al confirmar, así el registro no espera al modelo.
+        schedule_recalculation(KmeansRun.TriggerType.INCIDENT_CREATED, triggered_by=reported_by, incident=incident)
+    return incident
 
 
 def close_incident(incident: Incident, data, closed_by) -> Incident:

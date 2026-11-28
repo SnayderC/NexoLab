@@ -22,6 +22,7 @@ class KmeansRun(BaseModel):
 
     class TriggerType(models.TextChoices):
         INITIAL_LOAD = 'INITIAL_LOAD'
+        INCIDENT_CREATED = 'INCIDENT_CREATED'
         INCIDENT_CLOSED = 'INCIDENT_CLOSED'
         CATALOG_CHANGE = 'CATALOG_CHANGE'
         MANUAL = 'MANUAL'

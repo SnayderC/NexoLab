@@ -357,7 +357,7 @@ Cada regla se aplica en el **backend**. El frontend puede validarlas antes para 
 
 ### Disparadores (`trigger_type`)
 
-`INITIAL_LOAD` (entrenamiento inicial con el dataset de Kaggle), `INCIDENT_CLOSED` (en segundo plano), `CATALOG_CHANGE`, `MANUAL` (botón del administrador; también al anular una incidencia, en segundo plano), `SCHEDULED` (Celery Beat cada 15 minutos) y `DEVICE_CHANGE` (equipo nuevo, en segundo plano). Ver D-55.
+`INITIAL_LOAD` (entrenamiento inicial con el dataset de Kaggle), `INCIDENT_CREATED` (al registrar una incidencia, en segundo plano, D-63), `INCIDENT_CLOSED` (en segundo plano), `CATALOG_CHANGE`, `MANUAL` (botón del administrador; también al anular una incidencia, en segundo plano), `SCHEDULED` (Celery Beat cada 15 minutos) y `DEVICE_CHANGE` (equipo nuevo, en segundo plano). Ver D-55.
 
 ### Métricas que se guardan
 
@@ -660,7 +660,8 @@ Orden acordado: **primero la interfaz con datos de demostración, después el ba
 - [x] Calendario del cierre limitado entre la apertura y el momento actual (D-61).
 - [x] Una sesión por pestaña: administrador y técnico a la vez en el mismo navegador (D-59).
 - [x] Con el componente "Otro", un campo para escribir qué componente es (D-62, DBML v4.2; pedido de la MSc, 26/11/2026).
-- 116 pruebas del backend y 23 del frontend (139 en total).
+- [x] Registrar una incidencia también recalcula el riesgo, y la numeración queda protegida con una transacción (D-63, DBML v4.3; 27/11/2026).
+- 117 pruebas del backend y 23 del frontend (140 en total).
 
 ---
 
@@ -753,6 +754,7 @@ Orden acordado: **primero la interfaz con datos de demostración, después el ba
 | D-60 | **Incidencias abiertas plegables** en el dashboard (pedido de la MSc, 23/11/2026): botón "Minimizar / Mostrar" junto al título; plegada, el título muestra cuántas hay. El navegador recuerda la elección (`localStorage`, solo una preferencia visual). `Table` acepta `titleAction` y `collapsed` | Con muchas incidencias abiertas, los grupos de riesgo quedaban muy abajo |
 | D-61 | **Calendario del cierre limitado** (pedido de la MSc, 23/11/2026): el campo "Fecha y hora de cierre" tiene `min` = apertura y `max` = momento en que se abre el formulario, así que el calendario del navegador muestra en gris y no deja elegir los demás días. Debajo dice "Desde la apertura (dd/mm/aaaa hh:mm) hasta ahora". El backend ya lo validaba (RN-17). 1 prueba del frontend | Evita el error antes de enviar, en lugar de mostrarlo después |
 | D-62 | **"¿Qué componente?" con "Otro"** (pedido de la MSc, 26/11/2026; aprobado por el autor): al elegir "Otro" aparece un campo de texto obligatorio (3 a 60 caracteres) que se guarda en la columna nueva `trx_incidents.component_other` (DBML v4.2). Con cualquier otro componente se guarda vacío. La API muestra el componente como "Otro: Proyector" (`Incident.component_label`) en la lista, el detalle, el dashboard y el historial del equipo. Reportes sigue agrupando todo como "Otro". Se mantiene D-24 (descripción de al menos 20 caracteres). 1 prueba del backend y 2 del frontend | Con D-24, el componente solo podía deducirse de la descripción. En un campo propio queda limpio y se puede mostrar sin mezclarlo con el texto |
+| D-63 | **Recálculo al registrar una incidencia** (27/11/2026, aprobado por el autor; DBML v4.3, sin cambios de tablas): `create_incident` encola el recálculo con el disparador nuevo `INCIDENT_CREATED` (migración `risk/0003`). Además, el registro va dentro de `transaction.atomic`: sin ella, el candado `pg_advisory_xact_lock` de la numeración (RN-14) se soltaba al terminar la consulta y dos registros simultáneos podían chocar. Verificado de punta a punta: el equipo pasa de 0 a 1 incidencia en menos de 1 s y 8 registros simultáneos reciben números distintos. 1 prueba del backend | Un compañero registró una incidencia y la página del equipo seguía diciendo 0: "Incidencias" del riesgo actual es el valor del último cálculo, y registrar no recalculaba (solo cerrar, anular, el catálogo, un equipo nuevo o el recálculo cada 15 min). Las incidencias abiertas ya cuentan para el modelo, así que recalcular al registrar es lo coherente |
 
 ---
 
